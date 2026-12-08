@@ -1,5 +1,21 @@
 # Elbek Mirzamakhmudov Portfolio
 
+The current portfolio presents Magnit, Sawab and Camping in English, Russian and Uzbek. [Live portfolio](https://elbek-mirzamakhmudov.uz/)
+
+## Current site
+
+Edit the page template and translations in `src/`. The styles, scripts and public assets live in `site/`. Set `PORTFOLIO_EMAIL` or put the public contact address on one line in `src/contact.local` before building.
+
+```sh
+python3 tools/build_i18n.py
+python3 -m http.server 8740 --directory site
+```
+
+`tools/deploy.sh` rebuilds the three language pages, uploads `site/` to the portfolio’s nginx server over SSH, tests the nginx configuration and reloads it.
+
+<details>
+<summary>Earlier Firebase portfolio in <code>public/</code></summary>
+
 Personal portfolio website for Elbek Mirzamakhmudov, a Flutter and iOS developer.
 
 This repo contains a static portfolio focused on:
@@ -215,3 +231,5 @@ firebase deploy
 - This portfolio uses plain web technologies on purpose for easy deployment and long-term editing.
 - Project detail pages make it possible to show archived/private work without cluttering the homepage.
 - If a project has no public screenshots yet, the detail page can stay as a clean placeholder until assets are added.
+
+</details>

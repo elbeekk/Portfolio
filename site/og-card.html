@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Render with tools/render-og.sh to refresh the 1200 × 630 link preview. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Elbek Mirzamakhmudov · Portfolio preview</title>
+  <link rel="stylesheet" href="fonts.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { position: relative; margin: 0; width: 1200px; height: 630px; overflow: hidden; padding: 44px 56px; background: #f8f7f2; color: #192720; font-family: 'Manrope', sans-serif; }
+    header { display: flex; align-items: center; gap: 14px; padding-bottom: 22px; border-bottom: 1px solid #d8dcd2; font-size: 23px; font-weight: 800; letter-spacing: -0.045em; }
+    .mark { display: grid; place-content: center; width: 42px; height: 42px; padding-right: 3px; border-radius: 13px; background: #192720; color: #f7f2d8; font: italic bold 28px/1 Georgia, serif; letter-spacing: -0.14em; }
+    main { position: absolute; left: 56px; top: 170px; width: 580px; }
+    .role { margin: 0; color: #93462f; font: 750 16px/1.5 'Manrope', sans-serif; text-transform: uppercase; letter-spacing: 0.12em; }
+    h1 { margin: 19px 0 22px; font-size: 74px; line-height: 1.01; font-weight: 700; letter-spacing: -0.073em; }
+    h1 em { display: block; color: #93462f; font: italic 79px/1.05 Georgia, serif; letter-spacing: -0.06em; }
+    .proof { color: #525e55; margin: 0; max-width: 470px; font-size: 23px; line-height: 1.45; }
+    .products { position: absolute; right: 56px; top: 142px; width: 475px; height: 432px; overflow: hidden; border: 5px solid #22342c; border-radius: 30px; background-color: #385541; background-image: radial-gradient(#f3f4ce38 1px, transparent 1px); background-size: 12px 12px; }
+    .shot { position: absolute; width: 205px; height: auto; border: 4px solid #252c28; border-radius: 32px; box-shadow: 0 16px 28px #14241c4a; }
+    .back { left: 224px; top: 93px; transform: rotate(9deg); }
+    .front { left: 68px; top: 28px; transform: rotate(-6deg); }
+  </style>
+</head>
+<body>
+  <header><span class="mark">em</span> Elbek Mirzamakhmudov</header>
+  <main>
+    <p class="role">iOS &amp; Flutter developer</p>
+    <h1>From checkout <em>to the campsite.</em></h1>
+    <p class="proof">Magnit, Sawab and Camping. Winner of Apple’s Swift Student Challenge.</p>
+  </main>
+  <div class="products"><img class="shot back" src="assets/screens/magnit-home.webp" alt=""><img class="shot front" src="assets/screens/sawab-product.webp" alt=""></div>
+</body>
+</html>

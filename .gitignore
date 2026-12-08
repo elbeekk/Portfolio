@@ -1,1 +1,23 @@
+# Full source copies of the client apps (Magnit, Sawab). They contain company
+# code and config (Firebase files, keys) and must never be committed or
+# published. Only the compiled demos in site/apps/ are public.
+apps-src/
+# Demo-mode patches saved from apps-src (same rule: company code, never commit).
+apps-demo-patches/
+
+# Local-only
 .DS_Store
+.claude/settings.local.json
+
+# Public contact email for the build (set by you, not committed)
+src/contact.local
+
+# Rebuilt by tools/build_i18n.py. The localized pages embed the public contact address.
+/site/index.html
+/site/ru/index.html
+/site/uz/index.html
+/site/i18n.js
+/site/sitemap.xml
+
+# iOS Simulator captures (Apple screenshots) used to build site/assets/ios — local only
+tools/ios_capture/work/

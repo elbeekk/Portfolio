@@ -1,0 +1,417 @@
+<!doctype html>
+<!-- TEMPLATE. Edit this file (and src/i18n.json), then run: python3 tools/build_i18n.py
+     It writes site/index.html (en), site/ru/index.html and site/uz/index.html. -->
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Language routing. Only the root page auto-redirects (a /ru/ or /uz/ link is always respected).
+       Order: ?lang= in the URL → saved choice → device language (uz/ru/en) → country from IP (server-side /geo.json). */
+    (function () {
+      var cur = document.documentElement.lang, URLS = { en: '/', ru: '/ru/', uz: '/uz/' };
+      var go = function (l) { if (l && l !== cur && URLS[l]) location.replace(URLS[l] + location.search + location.hash); };
+      var forced = (location.search.match(/[?&]lang=(en|ru|uz)\b/) || [])[1];  /* shareable: /?lang=en */
+      if (forced) { try { localStorage.setItem('lang', forced); } catch (e) {} go(forced); return; }
+      if (cur !== 'en' || location.pathname !== '/') return;
+      if (/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)) return;
+      var saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+      if (saved) { go(saved); return; }
+      var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+      for (var i = 0; i < list.length; i++) {
+        var c = String(list[i]).toLowerCase().slice(0, 2);
+        if (c === 'uz' || c === 'ru' || c === 'en') { go(c); return; }
+      }
+      var cached = null; try { cached = sessionStorage.getItem('geoLang'); } catch (e) {}
+      if (cached) { go(cached); return; }
+      fetch('/geo.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        var cc = String(d.country || '').toUpperCase();
+        var l = cc === 'UZ' ? 'uz' : (['RU', 'KZ', 'KG', 'TJ', 'BY'].indexOf(cc) >= 0 ? 'ru' : 'en');
+        try { sessionStorage.setItem('geoLang', l); } catch (e) {}
+        go(l);
+      }).catch(function () {});
+    })();
+  </script>
+  <title>{{meta_title}}</title>
+  <meta name="description" content="{{meta_desc}}">
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="canonical" href="{{url}}">
+  <link rel="alternate" hreflang="en" href="https://elbek-mirzamakhmudov.uz/">
+  <link rel="alternate" hreflang="ru" href="https://elbek-mirzamakhmudov.uz/ru/">
+  <link rel="alternate" hreflang="uz" href="https://elbek-mirzamakhmudov.uz/uz/">
+  <link rel="alternate" hreflang="x-default" href="https://elbek-mirzamakhmudov.uz/">
+  <meta property="og:locale" content="{{og_locale}}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:title" content="{{og_title}}">
+  <meta property="og:description" content="{{og_desc}}">
+  <meta property="og:image" content="https://elbek-mirzamakhmudov.uz/og.png?v={{v}}">
+  <meta property="og:image:alt" content="{{og_image_alt}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://elbek-mirzamakhmudov.uz/#me",
+        "name": "Elbek Mirzamakhmudov",
+        "alternateName": ["Эльбек Мирзамахмудов", "Elbek Mirzamaxmudov"],
+        "jobTitle": "iOS & Flutter Developer",
+        "url": "https://elbek-mirzamakhmudov.uz/",
+        "image": "https://elbek-mirzamakhmudov.uz/og.png",
+        "address": { "@type": "PostalAddress", "addressLocality": "Tashkent", "addressCountry": "UZ" },
+        "knowsLanguage": ["uz", "ru", "en"],
+        "knowsAbout": ["Swift", "SwiftUI", "Flutter", "Dart", "iOS app development", "Android app development", "Mobile app development"],
+        "award": ["Apple Swift Student Challenge winner", "The Big Hack 2025 winner"],
+        "alumniOf": { "@type": "EducationalOrganization", "name": "Apple Developer Academy, Naples" },
+        "worksFor": [{ "@type": "Organization", "name": "Magnit" }, { "@type": "Organization", "name": "Sawab" }],
+        "sameAs": ["https://www.linkedin.com/in/elbek-m", "https://github.com/elbeekk"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Magnit",
+        "operatingSystem": "iOS, Android",
+        "applicationCategory": "ShoppingApplication",
+        "description": "Loyalty card, personal offers and Magnit Go grocery delivery for Magnit supermarkets in Uzbekistan.",
+        "installUrl": "https://apps.apple.com/app/id6739335893",
+        "creator": { "@id": "https://elbek-mirzamakhmudov.uz/#me" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Sawab",
+        "operatingSystem": "iOS, Android",
+        "applicationCategory": "ShoppingApplication",
+        "description": "Food-rescue marketplace in Tashkent: cafés and shops sell unsold food of the day at up to 70% off.",
+        "installUrl": "https://apps.apple.com/app/id6760175448",
+        "creator": { "@id": "https://elbek-mirzamakhmudov.uz/#me" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Camping",
+        "operatingSystem": "iOS, iPadOS",
+        "applicationCategory": "ReferenceApplication",
+        "description": "Offline wilderness survival guide built in Swift and SwiftUI. Apple Swift Student Challenge winner.",
+        "installUrl": "https://apps.apple.com/app/id6761032968",
+        "creator": { "@id": "https://elbek-mirzamakhmudov.uz/#me" }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23192720'/%3E%3Ctext x='30' y='44' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='38' letter-spacing='-4' fill='%23f7f2d8' text-anchor='middle'%3Eem%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/sf-pro.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts.css?v={{v}}">
+  <link rel="stylesheet" href="/styles.css?v={{v}}">
+  <noscript><style>.stage { display: none; } .hero { grid-template-columns: 1fr; } .intro { padding-block: 0; }</style></noscript>
+  <script src="/analytics.js?v={{v}}"></script>
+  <script src="/i18n.js?v={{v}}" defer></script>
+  <script src="/app.js?v={{v}}" defer></script>
+</head>
+<body data-email="{{email}}">
+  <a class="skip" href="#apps">{{skip}}</a>
+
+  <header class="top wrap">
+    <a class="brand" href="{{path}}"><span class="monogram" aria-hidden="true">em</span>{{brand}}</a>
+    <div class="top-right">
+      <nav class="main-nav" aria-label="{{nav_aria}}">
+        <a href="#apps">{{nav_work}}</a>
+        <a href="#experience">{{nav_experience}}</a>
+        <a href="#contact">{{nav_contact}}</a>
+      </nav>
+      <nav class="langs" aria-label="{{language}}">
+        <a href="/" hreflang="en" lang="en" data-lang="en" {{cur_en}}>EN</a>
+        <a href="/ru/" hreflang="ru" lang="ru" data-lang="ru" {{cur_ru}}>RU</a>
+        <a href="/uz/" hreflang="uz" lang="uz" data-lang="uz" {{cur_uz}}>UZ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="intro">
+        <p class="eyebrow hero-role">{{role}}</p>
+        <h1>{{h1_a}} <em>{{h1_b}}</em></h1>
+        <p class="lede">{{lede}}</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#apps">{{view_work}}<span class="btn-arrow" aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#contact">{{get_in_touch}}</a>
+        </div>
+        <p class="availability"><span>{{available_short}}</span><span>{{tz_val}}</span></p>
+        <p class="print-contact"><a href="mailto:{{email}}">{{email}}</a> · <a href="{{url}}">elbek-mirzamakhmudov.uz</a><br>
+          <a href="https://github.com/elbeekk">github.com/elbeekk</a> · <a href="https://www.linkedin.com/in/elbek-m">linkedin.com/in/elbek-m</a></p>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="bench">
+          <div class="launcher">
+            <h2>{{try_app}}</h2>
+            <div class="launch-list">
+              <a class="launch-app" data-launch="magnit" href="#magnit"><img src="/assets/ios/icon-magnit.webp" width="36" height="36" alt=""><span>Magnit</span></a>
+              <a class="launch-app" data-launch="sawab" href="#sawab"><img src="/assets/ios/icon-sawab.webp" width="36" height="36" alt=""><span>Sawab</span></a>
+              <a class="launch-app" data-launch="camping" href="#camping"><img src="/assets/ios/icon-camping.webp" width="36" height="36" alt=""><span>Camping</span></a>
+            </div>
+          </div>
+          <div class="phone" id="phone" role="region" aria-label="{{phone_label}}">
+            <div class="device">
+              <img class="hw hw-action" src="/assets/ios/mute-btn.svg" alt="" aria-hidden="true">
+              <img class="hw hw-vol-up" src="/assets/ios/vol-btn.svg" alt="" aria-hidden="true">
+              <img class="hw hw-vol-down" src="/assets/ios/vol-btn.svg" alt="" aria-hidden="true">
+              <img class="hw hw-side" src="/assets/ios/power-btn.svg" alt="" aria-hidden="true">
+              <div class="screen locked" id="screen" data-theme="light">
+                <div class="island" aria-hidden="true"></div>
+
+                <!-- Lock screen -->
+                <div class="lock" id="lock" role="button" tabindex="0" aria-label="{{unlock_label}}">
+                  <div class="sbar" data-sbar data-noclock></div>
+                  <span class="lock-grabber" aria-hidden="true"></span>
+                  <div class="lock-date" id="lockDate"></div>
+                  <div class="lock-time js-clock">9:41</div>
+                  <div class="notif">
+                    <img class="notif-icon" src="/assets/ios/icon-messages.webp" alt="">
+                    <div class="notif-body">
+                      <div class="notif-head"><b>{{brand}}</b><span>{{lock_now}}</span></div>
+                      <div class="notif-text">{{lock_msg}}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Home screen with two pages -->
+                <div class="home" id="home" inert>
+                  <div class="sbar" data-sbar></div>
+                  <div class="pager" id="pager">
+                    <section class="page" aria-label="{{page1}}">
+                      <figure class="widget-wrap">
+                        <div class="widget clock-w" role="img" aria-label="{{clock_label}}">
+                          <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
+                            <circle cx="50" cy="50" r="44" fill="#fff"/>
+                            <g id="clockTicks"></g>
+                            <line id="hHand" x1="50" y1="50" x2="50" y2="28" stroke="#1c1c1e" stroke-width="3.6" stroke-linecap="round"/>
+                            <line id="mHand" x1="50" y1="50" x2="50" y2="15" stroke="#1c1c1e" stroke-width="2.6" stroke-linecap="round"/>
+                            <line id="sHand" x1="50" y1="57" x2="50" y2="11" stroke="#ff9500" stroke-width="1.2" stroke-linecap="round"/>
+                            <circle cx="50" cy="50" r="2.4" fill="#ff9500"/>
+                            <text x="50" y="70" text-anchor="middle" font-size="7.5" font-weight="600" fill="#8e8e93">TAS</text>
+                          </svg>
+                        </div>
+                        <figcaption>{{w_clock}}</figcaption>
+                      </figure>
+                      <figure class="widget-wrap">
+                        <div class="widget profile-w">
+                          <div class="pw-role">{{role}}</div>
+                          <div class="pw-name">{{brand}}</div>
+                          <div class="pw-meta">Magnit · Sawab · Camping</div>
+                        </div>
+                        <figcaption>{{w_profile}}</figcaption>
+                      </figure>
+                      <div class="icons" data-page="1"></div>
+                    </section>
+                    <section class="page" aria-label="{{page2}}">
+                      <figure class="widget-wrap wide">
+                        <div class="widget stack-w">
+                          <div class="sw-head">{{tech_head}}</div>
+                          <div class="sw-chips">
+                            <span>Swift</span><span>SwiftUI</span><span>Flutter</span><span>Dart</span><span>Bloc</span><span>Firebase</span><span>Dio</span><span>Freezed</span>
+                          </div>
+                          <div class="sw-foot">{{tech_foot}}</div>
+                        </div>
+                        <figcaption>{{w_tech}}</figcaption>
+                      </figure>
+                      <div class="icons" data-page="2"></div>
+                    </section>
+                  </div>
+                  <button class="search-pill" id="searchPill" type="button" aria-label="{{search}}">
+                    <span class="pill-search"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="5" cy="5" r="3.9"/><path d="M8 8l3.2 3.2" stroke-linecap="round"/></svg>{{search}}</span>
+                    <span class="pill-dots" aria-hidden="true"><i></i><i></i></span>
+                  </button>
+                  <nav class="dock" aria-label="{{dock_aria}}">
+                    <a class="dock-icon" href="mailto:{{email}}" aria-label="{{email_elbek}}"><img src="/assets/ios/icon-mail.webp" alt=""></a>
+                    <a class="dock-icon" href="https://www.linkedin.com/in/elbek-m" aria-label="{{li_aria}}"><img src="/assets/ios/icon-linkedin.webp" alt=""></a>
+                    <button class="dock-icon" type="button" data-open="contact" aria-label="{{open_contact}}"><img src="/assets/ios/icon-messages.webp" alt=""></button>
+                    <button class="dock-icon" type="button" data-open="settings" aria-label="{{open_settings}}"><img src="/assets/ios/icon-settings.webp" alt=""></button>
+                  </nav>
+                </div>
+
+                <!-- Spotlight search (pull down on the home screen) -->
+                <div class="spot" id="spot" hidden>
+                  <div class="sbar" data-sbar></div>
+                  <label class="spot-field">
+                    <svg width="16" height="16" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="5" cy="5" r="3.8"/><path d="M8 8l3 3" stroke-linecap="round"/></svg>
+                    <input id="spotInput" type="search" placeholder="{{search}}" autocomplete="off" aria-label="{{search_aria}}">
+                  </label>
+                  <div class="spot-label">{{suggestions}}</div>
+                  <div class="spot-suggest" id="spotSuggest"></div>
+                  <div class="spot-results" id="spotResults"></div>
+                </div>
+
+                <!-- Native "system app" screens -->
+                <div class="sys" id="sys" hidden>
+                  <div class="sbar dark" data-sbar></div>
+                  <button class="sys-back" id="sysBack" type="button" aria-label="{{home_aria}}"></button>
+                  <div class="sys-body" id="sysBody"></div>
+                </div>
+
+                <!-- Real apps (Magnit, Sawab, Camping): launched full-screen, their own tabs and buttons work -->
+                <div class="app" id="app" hidden>
+                  <div class="app-stack" id="appStack"></div>
+                  <div class="sbar" id="appBar" data-sbar></div>
+                </div>
+
+                <div class="toast" id="toast" role="status" hidden></div>
+                <button class="home-indicator" id="homeBtn" type="button" aria-label="{{home_aria}}"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details class="info" id="info">
+          <summary><span class="studio-label">{{phone_label}}</span><span class="info-toggle">{{preview_notes}}</span></summary>
+          <div class="info-copy">
+            <div id="appNotes" hidden>
+              <p class="kicker" id="infoKicker"></p>
+              <h3 id="infoTitle"></h3>
+              <dl>
+                <div><dt>{{dt_what}}</dt><dd id="infoWhat"></dd></div>
+                <div><dt>{{dt_did}}</dt><dd id="infoDid"></dd></div>
+                <div><dt>{{dt_result}}</dt><dd id="infoResult"></dd></div>
+              </dl>
+              <div class="stores" id="infoStores"></div>
+            </div>
+            <p class="stage-note">{{stage_note}}</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="apps wrap section" id="apps" aria-labelledby="work-heading">
+      <div class="section-head">
+        <h2 id="work-heading">{{apps_h}}</h2>
+        <nav class="project-index" aria-label="{{jump_project}}">
+          <a href="#magnit">Magnit</a><a href="#sawab">Sawab</a><a href="#camping">Camping</a>
+        </nav>
+      </div>
+      <div class="app-cards">
+        <article class="app-card featured" id="magnit" aria-labelledby="magnit-heading">
+          <a class="project-art art-magnit" href="/assets/screens/magnit-home.webp" data-gallery="magnit" aria-label="Magnit · {{view_screens}}">
+            <img class="case-icon" src="/assets/ios/icon-magnit.webp" width="48" height="48" alt="" loading="lazy">
+            <span class="mock back"><img src="/assets/screens/magnit-catalog.webp" width="804" height="1748" alt="" loading="lazy"></span>
+            <span class="mock front"><img src="/assets/screens/magnit-home.webp" width="804" height="1748" alt="" loading="lazy"></span>
+          </a>
+          <div class="project-copy">
+            <p class="eyebrow">Flutter <span>·</span> iOS / Android</p>
+            <h3 id="magnit-heading">Magnit</h3>
+            <p class="purpose">{{magnit_purpose}}</p>
+            <p class="case">{{magnit_case}}</p>
+            <div class="project-links">
+              <a class="screen-link" href="/assets/screens/magnit-home.webp" data-gallery="magnit">{{view_screens}} <span aria-hidden="true">↗</span></a>
+              <a href="https://apps.apple.com/app/id6739335893">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=uz.aigroup.magnit.android">Google Play</a>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" id="sawab" aria-labelledby="sawab-heading">
+          <a class="project-art art-sawab" href="/assets/screens/sawab-home.webp" data-gallery="sawab" aria-label="Sawab · {{view_screens}}">
+            <img class="case-icon" src="/assets/ios/icon-sawab.webp" width="48" height="48" alt="" loading="lazy">
+            <span class="mock back"><img src="/assets/screens/sawab-home.webp" width="804" height="1748" alt="" loading="lazy"></span>
+            <span class="mock front"><img src="/assets/screens/sawab-product.webp" width="804" height="1748" alt="" loading="lazy"></span>
+          </a>
+          <div class="project-copy">
+            <p class="eyebrow">Flutter <span>·</span> iOS / Android</p>
+            <h3 id="sawab-heading">Sawab</h3>
+            <p class="purpose">{{sawab_purpose}}</p>
+            <p class="case">{{sawab_case}}</p>
+            <div class="project-links">
+              <a class="screen-link" href="/assets/screens/sawab-home.webp" data-gallery="sawab">{{view_screens}} <span aria-hidden="true">↗</span></a>
+              <a href="https://apps.apple.com/app/id6760175448">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=app.sawab.com">Google Play</a>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" id="camping" aria-labelledby="camping-heading">
+          <a class="project-art art-camping" href="/assets/screens/camping-home.webp" data-gallery="camping" aria-label="Camping · {{view_screens}}">
+            <img class="case-icon" src="/assets/ios/icon-camping.webp" width="48" height="48" alt="" loading="lazy">
+            <span class="mock back"><img src="/assets/screens/camping-category.webp" width="804" height="1748" alt="" loading="lazy"></span>
+            <span class="mock front"><img src="/assets/screens/camping-home.webp" width="804" height="1748" alt="" loading="lazy"></span>
+          </a>
+          <div class="project-copy">
+            <p class="eyebrow">SwiftUI <span>·</span> iPhone / iPad</p>
+            <h3 id="camping-heading">Camping</h3>
+            <p class="purpose">{{camping_purpose}}</p>
+            <p class="case">{{camping_case}}</p>
+            <div class="project-links">
+              <a class="screen-link" href="/assets/screens/camping-home.webp" data-gallery="camping">{{view_screens}} <span aria-hidden="true">↗</span></a>
+              <a href="https://apps.apple.com/app/id6761032968">App Store</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="experience wrap section" id="experience" aria-labelledby="experience-heading">
+      <div class="experience-intro">
+        <h2 id="experience-heading">{{exp_h}}</h2>
+        <div id="about">
+          <h3 class="sr-only">{{about_h}}</h3>
+          <p>{{profile_intro}}</p>
+        </div>
+        <button class="btn btn-outline" type="button" id="printResume" hidden>{{print_resume}}<span class="btn-arrow" aria-hidden="true">↗</span></button>
+      </div>
+      <div class="career">
+        <ol class="timeline">
+          <li><span class="when">{{when_magnit}}</span><div><b>Magnit</b><span>{{exp_magnit}}</span></div></li>
+          <li><span class="when">{{now}}</span><div><b>Sawab</b><span>{{exp_sawab}}</span></div></li>
+        </ol>
+        <h3 class="sub-h">{{edu_h}}</h3>
+        <ol class="timeline">
+          <li><span class="when">{{award}}</span><div><b>{{ssc_title}}</b><span>{{ssc_desc}}</span></div></li>
+          <li><span class="when">2025</span><div><b>{{hack_title}}</b><span>{{hack_desc}}</span></div></li>
+          <li><span class="when">{{education}}</span><div><b>{{academy_title}}</b><span>{{academy_desc}}</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact" aria-labelledby="contact-heading">
+      <div class="contact-panel">
+        <div>
+          <p class="eyebrow">{{nav_contact}}</p>
+          <h2 id="contact-heading">{{contact_h}}</h2>
+          <p>{{contact_intro}}</p>
+          <div class="contact-social"><a href="https://www.linkedin.com/in/elbek-m">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/elbeekk">GitHub <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="contact-actions">
+          <a class="contact-email" href="mailto:{{email}}">{{email}} <span aria-hidden="true">↗</span></a>
+          <button class="text-link" id="copyEmail" type="button" hidden>{{copy_email}}</button>
+          <span class="copy-status" id="copyStatus" role="status"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>© 2026 {{brand}}</span>
+    <span>{{foot_note}}</span>
+    <span class="credit"><a href="https://db-ip.com" rel="noopener">IP Geolocation by DB-IP</a></span>
+  </footer>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-bar">
+      <button type="button" id="sheetClose" class="btn btn-solid sheet-close">{{back}}</button>
+      <span class="sheet-title"><img id="sheetIcon" alt=""><span id="sheetTitle"></span></span>
+      <span id="sheetStatus" role="status" hidden></span>
+    </div>
+    <div class="sheet-sys sys-body" id="sheetSys" data-theme="light" hidden></div>
+  </dialog>
+  <dialog class="gallery" id="gallery" aria-labelledby="galleryTitle">
+    <div class="gallery-head">
+      <div><p class="eyebrow" id="galleryApp"></p><h2 id="galleryTitle"></h2></div>
+      <button type="button" class="round-control" id="galleryClose" aria-label="{{close_gallery}}" autofocus>×</button>
+    </div>
+    <div class="gallery-view"><img id="galleryImage" width="804" height="1748" alt="" draggable="false"></div>
+    <div class="gallery-controls">
+      <button type="button" class="round-control" id="galleryPrev" aria-label="{{prev_screen}}">←</button>
+      <span id="galleryCount" role="status" aria-live="polite"></span>
+      <button type="button" class="round-control" id="galleryNext" aria-label="{{next_screen}}">→</button>
+    </div>
+  </dialog>
+</body>
+</html>
