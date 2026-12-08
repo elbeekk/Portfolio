@@ -208,17 +208,17 @@ function applyPrefs() {
 applyPrefs();
 
 // ---------- Phone scale ----------
+const phoneFrame = $('phone');
+const phoneDevice = phoneFrame.querySelector('.device');
+let phoneScale = 1;
 function fitPhone() {
-  const bench = $('stage').querySelector('.bench');
-  const css = getComputedStyle(bench);
-  const railWidth = isNarrow() ? 100 : 116;
-  const room = bench.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight) - parseFloat(css.columnGap) - railWidth;
-  const scale = Math.min(isNarrow() ? 0.43 : 0.495, Math.max(0.2, room / 436));
-  document.documentElement.style.setProperty('--s', scale.toFixed(3));
+  const width = phoneFrame.getBoundingClientRect().width;
+  if (!width) return;
+  phoneScale = width / phoneDevice.offsetWidth;
+  phoneDevice.style.transform = `scale(${phoneScale})`;
 }
-window.addEventListener('resize', fitPhone);
 fitPhone();
-const phoneScale = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s')) || 1;
+new ResizeObserver(fitPhone).observe(phoneFrame);
 
 // ---------- Info panel ----------
 function showInfo(app, index) {
@@ -275,13 +275,13 @@ let lockY = null;
 els.lock.addEventListener('pointerdown', (e) => { lockY = e.clientY; els.lock.setPointerCapture(e.pointerId); });
 els.lock.addEventListener('pointermove', (e) => {
   if (lockY === null) return;
-  const dy = Math.max(0, (lockY - e.clientY) / phoneScale());
+  const dy = Math.max(0, (lockY - e.clientY) / phoneScale);
   els.lock.style.transition = 'none';
   els.lock.style.transform = dy ? `translateY(${-dy}px)` : '';
 });
 els.lock.addEventListener('pointerup', (e) => {
   if (lockY === null) return;
-  const dy = (lockY - e.clientY) / phoneScale();
+  const dy = (lockY - e.clientY) / phoneScale;
   lockY = null;
   els.lock.style.transition = '';
   els.lock.style.transform = '';
@@ -323,7 +323,7 @@ window.addEventListener('pointermove', (e) => {
   if (!drag.axis && Math.hypot(dx, dy) > 6) drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
   if (drag.axis === 'x' && drag.mouse) {
     els.pager.classList.add('dragging');
-    els.pager.scrollLeft = drag.left - dx / phoneScale();
+    els.pager.scrollLeft = drag.left - dx / phoneScale;
   }
   if (drag.axis === 'y' && dy > 45) { // pull down anywhere on the home screen → Spotlight
     suppressClick = true;
@@ -793,14 +793,14 @@ els.appStack.addEventListener('click', (e) => {
 const appSwipe = { x: null, dx: 0, moved: false };
 els.app.addEventListener('pointerdown', (e) => {
   appSwipe.moved = false;
-  const left = (e.clientX - els.screen.getBoundingClientRect().left) / phoneScale();
+  const left = (e.clientX - els.screen.getBoundingClientRect().left) / phoneScale;
   if (nav.stack.length < 2 || left > 28) return;
   appSwipe.x = e.clientX;
   appSwipe.dx = 0;
 });
 els.app.addEventListener('pointermove', (e) => {
   if (appSwipe.x === null) return;
-  appSwipe.dx = Math.max(0, (e.clientX - appSwipe.x) / phoneScale());
+  appSwipe.dx = Math.max(0, (e.clientX - appSwipe.x) / phoneScale);
   if (!appSwipe.moved && appSwipe.dx > 6) { // a real drag: capture now (capturing on press would eat taps on Back)
     appSwipe.moved = true;
     try { els.app.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ }
@@ -921,7 +921,7 @@ els.homeBtn.addEventListener('pointerdown', (e) => {
 });
 els.homeBtn.addEventListener('pointermove', (e) => {
   if (homeDrag.y === null || !current) return;
-  homeDrag.dy = Math.max(0, (homeDrag.y - e.clientY) / phoneScale());
+  homeDrag.dy = Math.max(0, (homeDrag.y - e.clientY) / phoneScale);
   const k = Math.min(homeDrag.dy, 500) / 874;
   current.layer.getAnimations().forEach((a) => a.cancel());
   current.layer.style.transform = `translateY(${-homeDrag.dy * 0.55}px) scale(${1 - k * 0.9})`;

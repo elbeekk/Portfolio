@@ -6,7 +6,6 @@
   --line: #d8dcd2;
   --clay: #93462f;
   --gutter: clamp(18px, 5vw, 80px);
-  --s: 0.47;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ios: 'SF Pro iOS', -apple-system, 'SF Pro Text', system-ui, sans-serif;
 }
@@ -63,14 +62,14 @@ section[id], article[id] { scroll-margin-top: 24px; }
 .print-contact { display: none; }
 
 /* The launcher and the simulator share a single instrument panel. */
-.stage { min-width: 0; background: #22342c; color: #f1f3e8; border: 1px solid #283d31; padding: 5px; border-radius: 30px; box-shadow: 0 18px 38px -29px #23382987; }
-.bench { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 22px clamp(20px, 3.3vw, 52px) 22px clamp(18px, 2.5vw, 40px); border-radius: 24px; background-color: #354d3e; background-image: radial-gradient(ellipse at 85% 18%, #91a17a66, transparent 64%), linear-gradient(145deg, #1e342b 3%, transparent 66%); box-shadow: inset 0 0 0 1px #f4ffd11a; }
+.stage { min-width: 0; container-type: inline-size; background: #22342c; color: #f1f3e8; border: 1px solid #283d31; padding: 5px; border-radius: 30px; box-shadow: 0 18px 38px -29px #23382987; }
+.bench { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; justify-items: center; gap: 14px; padding: 16px 12px 20px; border-radius: 24px; background-color: #354d3e; background-image: radial-gradient(ellipse at 85% 18%, #91a17a66, transparent 64%), linear-gradient(145deg, #1e342b 3%, transparent 66%); box-shadow: inset 0 0 0 1px #f4ffd11a; }
 .bench::before, .bench::after { content: ''; position: absolute; pointer-events: none; z-index: -1; }
 .bench::before { inset: 0; background-image: radial-gradient(#f3f4ce32 0.8px, transparent 0.9px); background-size: 11px 11px; }
 .bench::after { width: 78%; aspect-ratio: 1; border: 1px solid #f6f6d71c; border-radius: 50%; top: 7%; right: -21%; box-shadow: 0 0 0 24px #f6f6d706, 0 0 0 25px #f6f6d714, 0 0 0 50px #f6f6d704, 0 0 0 51px #f6f6d710; }
-.launcher { min-width: 0; }
-.launcher h2 { color: #dde6d3; margin: 0 0 15px; font-size: 13px; font-weight: 650; }
-.launch-list { display: grid; gap: 8px; justify-items: start; }
+.launcher { width: 100%; min-width: 0; }
+.launcher h2 { color: #dde6d3; margin: 0 0 6px; text-align: center; font-size: 13px; font-weight: 650; }
+.launch-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; }
 .launch-app { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 12px 4px 4px; border-radius: 13px; color: #fff; text-decoration: none; font-size: 14px; font-weight: 650; transition: transform 220ms var(--ease), background-color 220ms var(--ease); }
 .launch-app img { width: 34px; height: 34px; border-radius: 8px; }
 .launch-app:hover, .launch-app[aria-current="true"] { background: #ffffff1c; }
@@ -96,10 +95,20 @@ section[id], article[id] { scroll-margin-top: 24px; }
    Every size below is measured from the iOS 27.2 Simulator (iPhone 17, 402 × 874 pt) at 3×.
    The bezel, buttons, wallpapers, dock, Search pill, notification platter, status-bar glyphs and
    Apple app icons are the Simulator's own artwork (site/assets/ios). 1 CSS px here = 1 pt. */
-.phone { width: calc(436px * var(--s)); height: calc(908px * var(--s)); }
+.phone { position: relative; width: min(100%, clamp(310px, 42svh, 400px)); aspect-ratio: 436 / 908; }
+
+@container (min-width: 520px) {
+  .bench { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 14px; padding: 20px 22px; }
+  .launcher h2 { text-align: start; margin-bottom: 12px; }
+  .launch-list { display: grid; justify-content: start; justify-items: start; gap: 8px; }
+}
+@container (max-width: 360px) {
+  .launch-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .launch-app { flex-direction: column; gap: 2px; padding: 4px; }
+}
 
 /* Simulator chrome "phone11": 17 pt bezel around the screen, buttons tucked under the frame. */
-.device { position: relative; width: 436px; height: 908px; transform: scale(var(--s)); transform-origin: top left;
+.device { position: absolute; top: 0; left: 0; width: 436px; height: 908px; transform: scale(0.8); transform-origin: top left;
   filter: drop-shadow(0 40px 50px rgba(23, 24, 28, 0.28)) drop-shadow(0 12px 18px rgba(23, 24, 28, 0.18)); }
 .device::before { content: ''; position: absolute; inset: 0; z-index: 1; background: url(/assets/ios/bezel.svg) 0 0 / 436px 908px no-repeat; pointer-events: none; }
 .hw { position: absolute; z-index: 0; width: 16px; display: block; pointer-events: none; }
@@ -441,6 +450,9 @@ button.row:active, a.row:active { background: var(--sys-fill); }
 .contact-actions .text-link { color: #d4dfd0; font-size: 13px; }
 .copy-status { color: #e2efd0; font-size: 13px; }
 .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 20px 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.visit-note { max-width: 30rem; }
+.visit-note summary { cursor: pointer; }
+.visit-note p { margin: .5rem 0 0; line-height: 1.5; }
 
 /* Native dialogs provide focus containment and keyboard dismissal. */
 dialog::backdrop { background: #112018b8; }
@@ -461,7 +473,7 @@ dialog::backdrop { background: #112018b8; }
 .gallery-head .eyebrow { color: var(--clay); font-size: 10px; }
 .gallery-head h2 { margin: 1px 0 0; font-size: 23px; line-height: 1.15; letter-spacing: -0.045em; }
 .gallery-view { display: grid; place-items: center; min-height: 0; padding: 10px; border-radius: 14px; background: #dfe5d9; touch-action: pan-y pinch-zoom; }
-.gallery-view img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(66dvh, calc(100dvh - 180px), 660px); border-radius: 12% / 5.5%; box-shadow: 0 4px 18px #1b342217; user-select: none; }
+.gallery-view img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(calc(100dvh - 180px), 850px); border-radius: 12% / 5.5%; box-shadow: 0 4px 18px #1b342217; user-select: none; }
 .gallery-controls { justify-content: center; }
 .gallery-controls [role="status"] { min-width: 8em; text-align: center; color: var(--muted); font-size: 13px; font-weight: 650; }
 .round-control { display: grid; place-content: center; height: 44px; width: 44px; flex: none; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 400 22px/1 system-ui, sans-serif; cursor: pointer; transition: transform 180ms var(--ease), background-color 180ms var(--ease); }
@@ -471,7 +483,6 @@ dialog::backdrop { background: #112018b8; }
   .hero { gap: 24px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.09fr); }
   .intro { padding-top: 18px; }
   .intro h1 { font-size: clamp(48px, 5.65vw, 62px); }
-  .bench { padding-inline: 16px; gap: 5px; }
   .launch-app { gap: 6px; padding-inline: 1px 6px; font-size: 13px; }
   .launch-app img { width: 28px; height: 28px; }
 }
@@ -486,7 +497,7 @@ dialog::backdrop { background: #112018b8; }
   .intro h1 { font-size: clamp(47px, 9.4vw, 72px); margin-block: 18px 14px; }
   .intro .actions { margin-top: 20px; }
   .availability { margin-top: 18px; }
-  .bench { grid-template-columns: minmax(0, 1fr) auto; padding: 18px clamp(14px, 8vw, 60px); }
+  .sheet-sys .strip button { flex-basis: min(87%, 402px); }
   .section-head { flex-wrap: wrap; gap: 4px; }
   .app-cards, .app-card.featured, .experience, .contact-panel { grid-template-columns: minmax(0, 1fr); }
   .app-cards { gap: 18px; }
@@ -501,9 +512,8 @@ dialog::backdrop { background: #112018b8; }
   .brand { gap: 7px; font-size: 14px; }
   .monogram { width: 32px; height: 32px; font-size: 23px; border-radius: 10px; }
   .langs a { min-width: 28px; }
-  .launch-app { padding-left: 0; gap: 6px; font-size: 13px; }
+  .launch-app { font-size: 13px; }
   .launch-app img { width: 29px; height: 29px; }
-  .bench { gap: 4px; padding-inline: 10px; }
   .timeline li { grid-template-columns: minmax(0, 1fr); gap: 5px; }
   .contact-panel { padding: 27px 22px; }
 }

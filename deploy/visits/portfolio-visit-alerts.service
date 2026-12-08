@@ -1,0 +1,21 @@
+[Unit]
+Description=Deliver portfolio visit notifications to Telegram
+Requires=portfolio-visit-alerts.socket
+After=portfolio-visit-alerts.socket network.target
+
+[Service]
+ExecStart=/usr/bin/python3 -u /usr/local/lib/portfolio-visit-alerts/notify.py
+DynamicUser=yes
+StateDirectory=portfolio-visit-alerts
+StateDirectoryMode=0700
+LoadCredential=telegram.json:/etc/portfolio-visit-alerts/telegram.json
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

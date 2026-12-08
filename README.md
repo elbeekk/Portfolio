@@ -13,6 +13,14 @@ python3 -m http.server 8740 --directory site
 
 `tools/deploy.sh` rebuilds the three language pages, uploads `site/` to the portfolio’s nginx server over SSH, tests the nginx configuration and reloads it.
 
+### Telegram visit notifications
+
+The first successful browser navigation to a portfolio page sends the owner a Telegram message. A shared first-party cookie expires after 30 minutes without a page load. Refreshes and language switches extend that window. The notifier filters known crawlers, link previews and asset requests.
+
+Each alert includes Tashkent time, an approximate city, region and country when available, the device and browser family, entry page, browser language and referring hostname. The server looks up the location locally using [DB-IP City Lite](https://db-ip.com/db/download/ip-to-city-lite). A local SQLite outbox holds pending messages until Telegram accepts them.
+
+The production host has a root-only `/etc/portfolio-visit-alerts/telegram.json` containing `token` and `chat_id`. When this file is present, the deploy script installs the nginx configuration, systemd socket, delivery service and scheduled database refresh from `deploy/visits/`. The bot must have an open private conversation with the recipient. Check delivery with `journalctl -u portfolio-visit-alerts.service`.
+
 <details>
 <summary>Earlier Firebase portfolio in <code>public/</code></summary>
 

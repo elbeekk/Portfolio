@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Deploys site/ to the Vultr server and (re)installs the nginx site config.
 # Safe for the other sites on the server: the config is tested with `nginx -t`
-# before nginx is reloaded, and nothing outside this site's files is touched.
+# before nginx is reloaded. The visit notifier uses separate portfolio config.
 #
 #   tools/deploy.sh            upload files + nginx config
 #   tools/deploy.sh --https    also request/renew the Let's Encrypt certificate
@@ -28,11 +28,19 @@ ssh "$HOST" "chown -R root:root '$WEBROOT' && chmod -R u=rwX,go=rX '$WEBROOT'"
 # Install the config only if this site has no certbot-managed HTTPS yet;
 # afterwards certbot owns the live file, so don't overwrite it.
 if ssh "$HOST" "grep -q 'managed by Certbot' /etc/nginx/sites-available/$DOMAIN 2>/dev/null"; then
-  echo "→ nginx config already has HTTPS (certbot-managed) — leaving it as is"
+  echo "→ Using the Certbot-managed HTTPS configuration"
 else
   echo "→ Installing nginx config"
   scp -q "$CONF" "$HOST:/etc/nginx/sites-available/$DOMAIN"
   ssh "$HOST" "ln -sf /etc/nginx/sites-available/$DOMAIN /etc/nginx/sites-enabled/$DOMAIN"
+fi
+
+if ssh "$HOST" 'test -s /etc/portfolio-visit-alerts/telegram.json'; then
+  echo "→ Installing the portfolio visit notifier"
+  VISITS_DIR=/usr/local/share/portfolio-visit-alerts
+  ssh "$HOST" "install -d -m 0755 '$VISITS_DIR'"
+  rsync -az --exclude '__pycache__' deploy/visits/ "$HOST:$VISITS_DIR/"
+  ssh "$HOST" "bash '$VISITS_DIR/install.sh'"
 fi
 
 echo "→ Testing nginx config"

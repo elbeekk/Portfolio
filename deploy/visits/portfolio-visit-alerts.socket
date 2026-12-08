@@ -1,0 +1,11 @@
+[Unit]
+Description=Portfolio visit events from nginx
+
+[Socket]
+ListenDatagram=/run/portfolio-visit-alerts.sock
+SocketMode=0660
+SocketGroup=www-data
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target
