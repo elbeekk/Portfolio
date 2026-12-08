@@ -1,10 +1,10 @@
 # Elbek Mirzamakhmudov Portfolio
 
-The current portfolio presents Magnit, Sawab and Camping in English, Russian and Uzbek. [Live portfolio](https://elbek-mirzamakhmudov.uz/)
+The current portfolio presents Magnit, Sawab and Camping in English, Russian and Uzbek. The three homepages and nine project pages are published as static HTML. [Live portfolio](https://elbek-mirzamakhmudov.uz/)
 
 ## Current site
 
-Edit the page template and translations in `src/`. The styles, scripts and public assets live in `site/`. Set `PORTFOLIO_EMAIL` or put the public contact address on one line in `src/contact.local` before building.
+Edit the homepage in `src/page.html` and `src/i18n.json`. Project stories, screenshots and store links are in `src/projects.json`. The build generates canonical URLs, language alternates, structured data and the sitemap from the same routes. Styles, scripts and public assets live in `site/`. Set `PORTFOLIO_EMAIL` or put the public contact address on one line in `src/contact.local` before building.
 
 ```sh
 python3 tools/build_i18n.py

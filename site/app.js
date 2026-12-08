@@ -14,16 +14,6 @@ function setLanguage(lang) {
   try { localStorage.setItem('lang', lang); } catch (_) { /* private mode */ }
   if (lang !== LANG) location.href = LANG_URLS[lang] + location.hash;
 }
-const languageLinks = document.querySelectorAll('.langs a[data-lang]');
-function updateLanguageLinks() {
-  languageLinks.forEach((link) => { link.href = LANG_URLS[link.dataset.lang] + location.hash; });
-}
-updateLanguageLinks();
-window.addEventListener('hashchange', updateLanguageLinks);
-languageLinks.forEach((a) => a.addEventListener('click', () => {
-  try { localStorage.setItem('lang', a.dataset.lang); } catch (_) { /* private mode */ }
-}));
-
 // ---------- Real apps (shown as a few key screens) ----------
 const APPS = [
   {

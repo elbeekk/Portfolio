@@ -43,6 +43,12 @@ class VisitAlertsTest(unittest.TestCase):
         self.assertIn("Direct or unavailable", message)
         self.assertNotIn("private", message)
 
+    def test_localized_project_entries(self):
+        for page, language in (("/work/magnit/", "English"), ("/ru/work/sawab/", "Russian"), ("/uz/work/camping/", "Uzbek")):
+            self.assertIn(f"Entry page: {page} ({language})", notify.format_visit(dict(EVENT, page=page)))
+        with self.assertRaises(ValueError):
+            notify.format_visit(dict(EVENT, page="/work/magnit/?private=1"))
+
     def test_datagram_queue_and_telegram_retry(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "queue.sqlite"

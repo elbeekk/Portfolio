@@ -21,6 +21,7 @@ if grep -q "you@example.com" site/index.html; then echo "Refusing to deploy a te
 echo "→ Uploading site/ to $HOST:$WEBROOT"
 ssh "$HOST" "mkdir -p '$WEBROOT'"
 rsync -az --delete \
+  --filter='P /indexnow-*.txt' --filter='P /google*.html' \
   --exclude '.DS_Store' --exclude '_headers' --exclude 'og-card.html' \
   site/ "$HOST:$WEBROOT/"
 ssh "$HOST" "chown -R root:root '$WEBROOT' && chmod -R u=rwX,go=rX '$WEBROOT'"

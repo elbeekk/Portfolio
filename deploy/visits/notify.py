@@ -15,7 +15,8 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 
-PAGES = {"/": "English", "/ru/": "Russian", "/uz/": "Uzbek"}
+LANGUAGES = {"en": "English", "ru": "Russian", "uz": "Uzbek"}
+PAGE_PATH = re.compile(r"/(?:(ru|uz)/)?(?:work/[a-z0-9-]+/)?")
 TASHKENT = ZoneInfo("Asia/Tashkent")
 BROWSERS = (
     ("Edge", r"Edg(?:e|A|iOS)?/(\d+)"),
@@ -56,6 +57,10 @@ def device_info(agent):
 
 def format_visit(event):
     page = event["page"]
+    path = PAGE_PATH.fullmatch(page)
+    if not path:
+        raise ValueError("Unrecognized portfolio page")
+    page_language = LANGUAGES[path[1] or "en"]
     when = datetime.fromtimestamp(float(event["time"]), TASHKENT)
     location = []
     country = event.get("country")
@@ -75,7 +80,7 @@ def format_visit(event):
         f"{when:%d %b %Y, %H:%M} · Tashkent",
         f"Approx. location: {', '.join(location) or 'Unavailable'}",
         f"Device: {device_info(event.get('agent', ''))}",
-        f"Entry page: {page} ({PAGES[page]})",
+        f"Entry page: {page} ({page_language})",
         f"Browser language: {language}",
         f"Source: {source}",
     ))

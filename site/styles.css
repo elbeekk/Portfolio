@@ -422,6 +422,8 @@ button.row:active, a.row:active { background: var(--sys-fill); }
 .project-copy .eyebrow { color: var(--muted); font-size: 10px; }
 .project-copy .eyebrow span { color: var(--clay); margin: 0 3px; }
 .project-copy h3 { margin: 10px 0 8px; font-size: clamp(30px, 3vw, 44px); line-height: 1.08; letter-spacing: -0.055em; font-weight: 700; }
+.project-copy h3 a { text-decoration: none; }
+.project-copy h3 a:hover { text-decoration: underline; }
 .purpose { margin: 0; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.35; font-weight: 600; letter-spacing: -0.025em; text-wrap: pretty; }
 .case { margin: 10px 0 16px; color: var(--muted); line-height: 1.6; font-size: 15px; }
 .project-links { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 18px; margin-top: auto; }
@@ -442,7 +444,7 @@ button.row:active, a.row:active { background: var(--sys-fill); }
 .contact .eyebrow { color: #c3d0aa; margin-bottom: 15px; }
 .contact h2 { max-width: 16ch; }
 .contact h2 + p { max-width: 42ch; color: #d4dfd0; margin: 14px 0 8px; }
-.contact-social { display: flex; gap: 24px; }
+.contact-social { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .contact-social a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 14px; }
 .contact-actions { display: flex; flex-direction: column; align-items: flex-start; justify-self: end; min-width: 0; max-width: 100%; }
 .contact-email { display: inline-block; max-width: 100%; padding-block: 7px; font-size: clamp(17px, 1.8vw, 27px); font-weight: 600; line-height: 1.4; letter-spacing: -0.04em; overflow-wrap: anywhere; text-decoration: none; }
@@ -453,6 +455,35 @@ button.row:active, a.row:active { background: var(--sys-fill); }
 .visit-note { max-width: 30rem; }
 .visit-note summary { cursor: pointer; }
 .visit-note p { margin: .5rem 0 0; line-height: 1.5; }
+.lang-suggestion { display: inline-block; margin-top: 16px; color: var(--clay); font-size: 14px; }
+
+/* Project pages share the portfolio typography and each app's existing art direction. */
+.study-crumb, .study-more, .study-stores { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; }
+.study-crumb { padding-top: 22px; color: var(--muted); font-size: 13px; }
+.study-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: center; gap: clamp(24px, 5vw, 80px); padding-block: 30px clamp(36px, 5vw, 68px); }
+.study-intro .eyebrow { color: var(--clay); }
+.study-intro h1 { margin: 14px 0 20px; font-size: clamp(39px, 4.9vw, 74px); line-height: 1.04; letter-spacing: -.065em; text-wrap: balance; }
+.study-author { display: inline-block; margin-top: 18px; font-size: 14px; font-weight: 700; }
+.study-art { height: clamp(230px, 27vw, 390px); border-radius: 22px; overflow: hidden; text-align: center; }
+.study-art img { width: min(62%, 260px); height: auto; margin-top: 25px; border: 4px solid var(--ink); border-radius: 12% / 5.5%; transform: rotate(4deg); box-shadow: 0 12px 24px #172b2326; }
+.study-story, .study-screens, .study-more, .study-stores { border-top: 1px solid var(--line); padding-block: clamp(26px, 4vw, 52px); }
+.study h2 { margin: 0; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.15; letter-spacing: -.045em; }
+.study-story { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 24px clamp(30px, 7vw, 100px); }
+.study-story p { margin: 0; max-width: 62ch; line-height: 1.7; }
+.study-story p + p { margin-top: 14px; }
+.study-frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 3.5vw, 58px); margin-top: 24px; }
+.study-frames figure { margin: 0; }
+.study-frames a { display: block; padding: clamp(12px, 2vw, 28px); border-radius: 16px; background: #e6e9df; text-align: center; }
+.study-frames img { display: block; width: min(100%, 238px); height: auto; margin: auto; border-radius: 10% / 4.6%; box-shadow: 0 4px 12px #172b231a; }
+.study-frames figcaption { margin-top: 10px; max-width: 36ch; color: var(--muted); font-size: 14px; }
+.study-more h2, .study-stores h2 { width: 100%; margin-bottom: 5px; font-size: 22px; }
+.study-more a, .study-stores a { padding-block: 8px; font-weight: 650; }
+@media (max-width: 700px) {
+  .study-intro, .study-story { grid-template-columns: minmax(0, 1fr); }
+  .study-frames { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .study-frames figure { max-width: 30rem; width: 100%; margin-inline: auto; }
+  .study-frames figcaption { max-width: none; }
+}
 
 /* Native dialogs provide focus containment and keyboard dismissal. */
 dialog::backdrop { background: #112018b8; }
@@ -529,7 +560,7 @@ dialog::backdrop { background: #112018b8; }
   .wrap { width: auto; margin: 0; }
   .top { display: block; padding: 0 0 5pt; border: 0; }
   .brand { font-size: 23pt; }
-  .monogram, .top-right, .stage, .intro h1, .intro .lede, .actions, .project-index, .project-art, .project-links, .btn, .skip, .foot, .contact, dialog { display: none !important; }
+  .monogram, .top-right, .stage, .intro h1, .intro .lede, .actions, .lang-suggestion, .project-index, .project-art, .project-links, .btn, .skip, .foot, .contact, dialog { display: none !important; }
   .hero, .intro, .section, .app-cards, .app-card, .app-card.featured, .project-copy, .experience { display: block; padding: 0; margin: 0; border: 0; box-shadow: none; background: white; }
   .hero-role { font-size: 12pt; letter-spacing: 0; text-transform: none; }
   .hero-role::before, .availability span::before { display: none; }

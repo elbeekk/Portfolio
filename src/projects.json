@@ -1,0 +1,106 @@
+{
+  "magnit": {
+    "name": "Magnit",
+    "stack": "Flutter · Dart",
+    "platforms": "iOS · Android",
+    "ios": "https://apps.apple.com/app/id6739335893",
+    "android": "https://play.google.com/store/apps/details?id=uz.aigroup.magnit.android",
+    "screens": ["home", "catalog", "cart"],
+    "en": {
+      "heading": "Rebuilding Magnit in Flutter",
+      "description": "Elbek Mirzamakhmudov on moving Magnit’s grocery and loyalty app in Uzbekistan to Flutter while keeping shoppers signed in on iOS and Android.",
+      "intro": "Magnit shoppers in Uzbekistan use the same app at the supermarket till and when they order groceries for delivery. I’m the main developer of its iPhone and Android app.",
+      "section": "Keeping shoppers signed in through the rebuild",
+      "body": "I rebuilt the two native apps in Dart and Flutter for version 2.0. An existing customer could install the update and open their loyalty card without signing in again. That mattered most at the till, where the cashier was already waiting for a QR code.",
+      "flow": "The home screen puts the loyalty balance and QR code together. For a Magnit Go delivery, the shopper switches to the catalog, picks groceries and reviews quantities in the cart before checkout.",
+      "captions": ["The loyalty balance and QR code on the Magnit home screen.", "The grocery catalog groups products by category and shows prices in Uzbek sums.", "The cart shows quantities and the order total before checkout."]
+    },
+    "ru": {
+      "heading": "Как я перевёл Magnit на Flutter",
+      "description": "Эльбек Мирзамахмудов о переходе приложения Magnit в Узбекистане на Flutter. После обновления для iOS и Android покупатели сохранили вход в аккаунт.",
+      "intro": "Покупатели Magnit в Узбекистане открывают одно и то же приложение у кассы и дома, когда заказывают продукты. Я отвечаю за разработку приложения для iPhone и Android.",
+      "section": "Как сохранить вход в аккаунт при обновлении",
+      "body": "Для версии 2.0 я переписал два нативных приложения на Dart и Flutter. После обновления покупатель мог сразу открыть карту лояльности. Особенно это важно на кассе, когда кассир уже ждёт QR-код.",
+      "flow": "На главном экране рядом видны баланс баллов и QR-код. Чтобы заказать доставку через Magnit Go, покупатель переходит в каталог, выбирает продукты и проверяет их количество в корзине.",
+      "captions": ["Баланс баллов и QR-код карты на главном экране Magnit.", "Категории продуктов и цены в узбекских сумах.", "Количество товаров и итоговая сумма перед оформлением заказа."]
+    },
+    "uz": {
+      "heading": "Magnit ilovasini Flutter’da qayta yozish",
+      "description": "Elbek Mirzamaxmudov Magnit ilovasini Flutter’ga qanday o‘tkazdi? iOS va Android uchun 2.0 versiyasi chiqqanda xaridorlar hisobiga qayta kirishi shart bo‘lmadi.",
+      "intro": "O‘zbekistondagi Magnit xaridorlari kassada bonus kartasini ko‘rsatish va uyga mahsulot buyurtma qilish uchun bir ilovadan foydalanadi. Men uning iPhone va Android versiyalari uchun mas’ulman.",
+      "section": "Yangilanishdan keyin ham hisob ochiq qoldi",
+      "body": "2.0 versiyasi uchun ikkita nativ ilovani Dart va Flutter’da qayta yozdim. Xaridor yangilanishni o‘rnatgach, hisobiga qayta kirmasdan bonus kartasini ocha oladi. Bu ayniqsa kassir QR-kodni kutib turganda muhim.",
+      "flow": "Bosh sahifada bonus ballari va QR-kod yonma-yon turadi. Magnit Go orqali buyurtma berish uchun xaridor katalogni ochadi, mahsulotlarni tanlaydi va savatda ularning sonini tekshiradi.",
+      "captions": ["Magnit bosh sahifasida bonus ballari va kartaning QR-kodi.", "Katalogda mahsulotlar toifalarga ajratilgan, narxlar so‘mda ko‘rsatilgan.", "Buyurtmani rasmiylashtirishdan oldin savatda mahsulotlar soni va jami summa ko‘rinadi."]
+    }
+  },
+  "sawab": {
+    "name": "Sawab",
+    "stack": "Flutter · Dart",
+    "platforms": "iOS · Android",
+    "ios": "https://apps.apple.com/app/id6760175448",
+    "android": "https://play.google.com/store/apps/details?id=app.sawab.com",
+    "screens": ["home", "product", "cart"],
+    "en": {
+      "heading": "Building Sawab’s food marketplace in Flutter",
+      "description": "Explore Elbek Mirzamakhmudov’s Flutter work on Sawab, the iOS and Android app for reserving surplus food from cafés and bakeries in Tashkent.",
+      "intro": "A bakery in Tashkent can have fresh food left at the end of the day. Sawab lets someone nearby reserve a surprise box and pick it up while the shop is still open.",
+      "section": "From a nearby offer to a pickup time",
+      "body": "I’m the Flutter developer responsible for Sawab on iPhone and Android. We shipped the first release in March 2026. The mobile flow takes a shopper from the offers near their address to the price and pickup window for a particular box.",
+      "flow": "In the screens below, the Uzbek dinner box has a pickup window of 15:30 to 20:30. The shopper can check that time before adding it to the cart, then leave a comment for the store.",
+      "captions": ["Nearby stores and food offers on Sawab’s home screen.", "A dinner box with its discounted price and pickup window.", "The item in the cart, its quantity and space for a note to the shop."]
+    },
+    "ru": {
+      "heading": "Разработка маркетплейса Sawab на Flutter",
+      "description": "Работа Эльбека Мирзамахмудова над Sawab для iOS и Android. Жители Ташкента бронируют в приложении наборы еды из местных кафе и пекарен.",
+      "intro": "К вечеру у пекарни в Ташкенте может остаться свежая выпечка. В Sawab человек поблизости может забронировать набор и забрать его, пока заведение открыто.",
+      "section": "От предложения поблизости до времени самовывоза",
+      "body": "Я отвечаю за приложение Sawab для iPhone и Android и разрабатываю его на Flutter. Первый релиз вышел в марте 2026 года. Выбрав адрес, покупатель видит предложения поблизости, а в карточке набора может узнать цену и время самовывоза.",
+      "flow": "На примере ниже набор с узбекским ужином можно забрать с 15:30 до 20:30. Покупатель узнаёт это до добавления в корзину, а при оформлении может оставить комментарий магазину.",
+      "captions": ["Магазины поблизости и предложения еды на главном экране Sawab.", "Набор с ужином, его цена со скидкой и время самовывоза.", "Набор в корзине, количество и поле для комментария магазину."]
+    },
+    "uz": {
+      "heading": "Sawab oziq-ovqat marketpleysini Flutter’da yaratish",
+      "description": "Elbek Mirzamaxmudovning Sawab uchun Flutter’dagi ishi. Toshkent aholisi iOS va Android ilovasida yaqin kafe va novvoyxonalardan taom to‘plamlarini band qiladi.",
+      "intro": "Kechga borib Toshkentdagi novvoyxonada yangi pishiriqlar ortib qolishi mumkin. Sawab orqali yaqin atrofdagi xaridor syurpriz to‘plamni band qilib, do‘kon yopilguncha olib ketadi.",
+      "section": "Yaqin atrofdagi taklifdan olib ketish vaqtigacha",
+      "body": "Sawab’ning iPhone va Android ilovasi uchun mas’ul Flutter dasturchisiman. Birinchi versiyani 2026-yil martida chiqardik. Xaridor manziliga yaqin takliflarni ko‘radi, keyin tanlagan to‘plamining narxi va olib ketish vaqtini tekshiradi.",
+      "flow": "Quyidagi misolda o‘zbekcha kechki ovqat to‘plamini soat 15:30 dan 20:30 gacha olib ketish mumkin. Xaridor buni to‘plamni savatga qo‘shishdan oldin ko‘radi. Buyurtma berishda do‘konga izoh ham qoldirishi mumkin.",
+      "captions": ["Sawab bosh sahifasida yaqin do‘konlar va taom takliflari.", "Kechki ovqat to‘plamining chegirmali narxi va olib ketish vaqti.", "Savatdagi to‘plam, miqdori va do‘konga izoh yozish joyi."]
+    }
+  },
+  "camping": {
+    "name": "Camping",
+    "stack": "Swift · SwiftUI",
+    "platforms": "iPhone · iPad",
+    "ios": "https://apps.apple.com/app/id6761032968",
+    "screens": ["home", "category", "topic"],
+    "en": {
+      "heading": "Camping, an offline field guide in SwiftUI",
+      "description": "Elbek Mirzamakhmudov built Camping for iPhone and iPad in SwiftUI. The offline guide began as Campy, his winning Apple Swift Student Challenge project.",
+      "intro": "Camping is a wilderness field guide for iPhone and iPad. I built the original Swift Playgrounds project as Campy for Apple’s 2026 Swift Student Challenge. After it won, I released the app on the App Store.",
+      "section": "Designing a guide people can search offline",
+      "body": "I wrote the app in Swift and SwiftUI. Its 12 categories and search work without a connection. Someone who has lost the trail can open First 10 Minutes from the home screen and choose a short topic without knowing what to search for.",
+      "flow": "The screens show the path from the guide’s home page to the STOP Method topic. Each step has its own heading, so a reader can find their place again at a glance.",
+      "captions": ["The guide’s home screen with search and the First 10 Minutes category.", "Topics in First 10 Minutes, including the STOP Method.", "The STOP Method topic laid out as a series of short steps."]
+    },
+    "ru": {
+      "heading": "Camping, офлайн-справочник на SwiftUI",
+      "description": "Эльбек Мирзамахмудов создал Camping для iPhone и iPad на SwiftUI. Первая версия справочника называлась Campy и победила в Apple Swift Student Challenge.",
+      "intro": "Camping помогает туристам найти нужную информацию в походе на iPhone или iPad. Для Apple Swift Student Challenge 2026 я создал в Swift Playgrounds проект Campy. После победы выпустил приложение в App Store.",
+      "section": "Как устроен справочник без интернета",
+      "body": "Я написал приложение на Swift и SwiftUI. Все 12 разделов и поиск работают офлайн. Если человек сбился с тропы, он может открыть раздел о первых десяти минутах прямо с главной страницы и выбрать тему, даже когда трудно сформулировать запрос.",
+      "flow": "На экранах ниже виден путь от главной страницы до памятки о методе STOP. У каждого шага есть заголовок, поэтому легко вернуться к месту, где остановился.",
+      "captions": ["Главная страница с поиском и разделом о первых десяти минутах.", "Список тем раздела, в том числе памятка о методе STOP.", "Памятка о методе STOP с отдельным заголовком для каждого шага."]
+    },
+    "uz": {
+      "heading": "Camping, SwiftUI’da yozilgan oflayn sayohat qo‘llanmasi",
+      "description": "Elbek Mirzamaxmudov iPhone va iPad uchun Camping qo‘llanmasini SwiftUI’da yaratdi. Campy nomli ilk versiya Apple Swift Student Challenge tanlovida g‘olib bo‘ldi.",
+      "intro": "Camping iPhone va iPad uchun tabiat qo‘ynida sayohat qilishga mo‘ljallangan qo‘llanma. 2026-yilgi Apple Swift Student Challenge uchun birinchi versiyasini Swift Playgrounds’da Campy nomi bilan yaratdim. Tanlovda g‘olib bo‘lgach, ilovani App Store’da chiqardim.",
+      "section": "Internetsiz qidirish mumkin bo‘lgan qo‘llanma",
+      "body": "Ilovani Swift va SwiftUI’da yozdim. Undagi 12 ta bo‘lim ham, qidiruv ham internetsiz ishlaydi. Yo‘ldan adashgan sayohatchi bosh sahifadan dastlabki o‘n daqiqaga bag‘ishlangan bo‘limni ochib, so‘rov yozmasdan kerakli mavzuni tanlay oladi.",
+      "flow": "Quyidagi ekranlarda bosh sahifadan STOP usuli haqidagi mavzugacha bo‘lgan yo‘l ko‘rsatilgan. Har bir qadamning alohida sarlavhasi bor, shuning uchun o‘qishni qolgan joydan davom ettirish oson.",
+      "captions": ["Qidiruv va dastlabki o‘n daqiqaga oid bo‘lim joylashgan bosh sahifa.", "Bo‘limdagi mavzular ro‘yxati, jumladan STOP usuli.", "STOP usulining har bir qadami alohida sarlavha ostida berilgan."]
+    }
+  }
+}
