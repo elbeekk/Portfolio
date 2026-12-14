@@ -131,18 +131,20 @@ const els = {
   spot: $('spot'), spotInput: $('spotInput'), spotSuggest: $('spotSuggest'), spotResults: $('spotResults'),
   sys: $('sys'), sysBody: $('sysBody'), app: $('app'), appStack: $('appStack'), appBar: $('appBar'), toast: $('toast'),
   homeBtn: $('homeBtn'), sheet: $('sheet'), sheetClose: $('sheetClose'), sheetTitle: $('sheetTitle'), sheetIcon: $('sheetIcon'), sheetSys: $('sheetSys'),
-  kicker: $('infoKicker'), title: $('infoTitle'), what: $('infoWhat'), did: $('infoDid'), result: $('infoResult'), stores: $('infoStores'),
 };
 const store = {
   get: (k, d) => { try { return localStorage.getItem('phone.' + k) || d; } catch (_) { return d; } },
   set: (k, v) => { try { localStorage.setItem('phone.' + k, v); } catch (_) { /* private mode */ } },
 };
 const WALLS = ['ios', 'ocean', 'graphite'];
-const state = { theme: store.get('theme', 'light'), wall: WALLS.includes(store.get('wall', 'ios')) ? store.get('wall', 'ios') : 'ios', shotFilter: 'all' };
+const state = { theme: document.documentElement.dataset.scheme || store.get('theme', 'light'), wall: WALLS.includes(store.get('wall', 'ios')) ? store.get('wall', 'ios') : 'ios', shotFilter: 'all' };
 const isNarrow = () => window.matchMedia('(max-width: 760px)').matches;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const duration = (milliseconds) => reducedMotion.matches ? 0 : milliseconds;
 const track = (name, params) => { if (window.track) window.track(name, params); };
+// Phone changes made by the page (pair, demo): no focus moves, no analytics, no hint, no sheet.
+let quiet = 0;
+const quietly = (fn) => { quiet++; try { return fn(); } finally { quiet--; } };
 
 // ---------- Status bars & clocks ----------
 const SBAR_ICONS = '<img class="sb-icons on-dark" src="/assets/ios/sbar-icons-white.png" alt=""><img class="sb-icons on-light" src="/assets/ios/sbar-icons-black.png" alt="">';
@@ -173,7 +175,16 @@ function tick() {
   rot('mHand', m * 6 + s * 0.1);
   rot('sHand', s * 6);
   const loc = $('locTime');
-  if (loc) loc.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+  const tk = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+  if (loc) loc.textContent = tk;
+  document.querySelectorAll('.js-tk-time').forEach((el) => { el.textContent = tk; });
+  const ct = $('contactTime');
+  if (ct) {
+    const diff = (300 + d.getTimezoneOffset()) / 60; // Tashkent is UTC+5 with no DST; positive = Tashkent is ahead
+    const dStr = (diff > 0 ? '+' : '−') + String(Math.abs(diff)).replace('.', LANG === 'en' ? '.' : ',');
+    ct.textContent = diff ? T('tz_line', { t: tk, d: dStr }) : T('tz_line_same', { t: tk });
+    ct.hidden = false;
+  }
 }
 (function drawTicks() {
   const g = $('clockTicks');
@@ -196,6 +207,12 @@ function applyPrefs() {
   if (state.wall === 'ios') delete els.screen.dataset.wall; else els.screen.dataset.wall = state.wall;
 }
 applyPrefs();
+document.addEventListener('schemechange', (e) => {
+  if (state.theme === e.detail) return;
+  state.theme = e.detail;
+  applyPrefs();
+  [els.sysBody, els.sheetSys].forEach((c) => { if (c.dataset.app === 'settings' && !c.hidden) renderSys(c, 'settings'); });
+});
 
 // ---------- Phone scale ----------
 const phoneFrame = $('phone');
@@ -211,26 +228,6 @@ fitPhone();
 new ResizeObserver(fitPhone).observe(phoneFrame);
 
 // ---------- Info panel ----------
-function showInfo(app, index) {
-  $('appNotes').hidden = !app;
-  els.stores.replaceChildren();
-  if (!app) return;
-  els.kicker.textContent = T('kicker_app', { n: index + 1, t: APPS.length });
-  els.title.textContent = app.title;
-  els.what.textContent = app.what;
-  els.did.textContent = app.did;
-  els.result.textContent = app.result;
-  for (const [key, label] of [['ios', 'App Store'], ['android', 'Google Play']]) {
-    if (!app.stores[key]) continue;
-    const a = document.createElement('a');
-    a.href = app.stores[key];
-    a.textContent = label;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    els.stores.append(a);
-  }
-}
-showInfo(null);
 
 // ---------- Icons ----------
 function glyphHTML(id) {
@@ -258,7 +255,7 @@ function unlock() {
   els.lock.inert = true;
   els.home.inert = false;
   if (focusHome) els.home.querySelector('[data-open]').focus({ preventScroll: true });
-  track('phone_unlock');
+  if (!quiet) track('phone_unlock');
 }
 // Swipe up (the lock screen follows the finger) or tap to unlock.
 let lockY = null;
@@ -275,7 +272,11 @@ els.lock.addEventListener('pointerup', (e) => {
   lockY = null;
   els.lock.style.transition = '';
   els.lock.style.transform = '';
-  if (dy > 40 || Math.abs(dy) < 6) unlock(); // swipe up, or a simple tap; a short drag settles back
+  if (dy > 40 || Math.abs(dy) < 6) {
+    const note = Math.abs(dy) < 6 ? document.elementFromPoint(e.clientX, e.clientY)?.closest('.notif[data-app]') : null;
+    unlock();
+    if (note) setTimeout(() => openAny(note.dataset.app), duration(420));   // after the lock has slid away
+  }
 });
 els.lock.addEventListener('pointercancel', () => {
   lockY = null;
@@ -540,7 +541,7 @@ function onSysAction(e) {
 function onSysChange(e) {
   if (e.target.dataset.action !== 'theme') return;
   state.theme = e.target.checked ? 'dark' : 'light';
-  store.set('theme', state.theme);
+  if (window.setScheme) window.setScheme(state.theme); else store.set('theme', state.theme);
   applyPrefs();
   const c = e.currentTarget; if (c.dataset.app === 'settings') setTimeout(() => renderSys(c, 'settings'), 240);
 }
@@ -659,7 +660,7 @@ function iconTransform(id, fromEl) {
 
 function launch(layer, id, fromEl) {
   const trigger = fromEl?.closest('a, button') || document.activeElement;
-  if (trigger instanceof HTMLElement && (!current || trigger.matches('[data-launch]'))) phoneOpener = trigger;
+  if (!quiet && trigger instanceof HTMLElement && !current) phoneOpener = trigger;
   closeSpot();
   if (current && current.layer !== layer) { current.layer.hidden = true; }
   layer.getAnimations().forEach((a) => a.cancel());
@@ -677,8 +678,7 @@ function launch(layer, id, fromEl) {
   els.home.inert = true;
   els.screen.classList.add('in-app');
   els.screen.classList.toggle('in-sys', layer === els.sys);
-  layer.querySelector('button, a')?.focus({ preventScroll: true });
-  updateLauncher(id);
+  if (!quiet) layer.querySelector('button, a')?.focus({ preventScroll: true });
 }
 
 function openAny(id, fromEl) {
@@ -689,9 +689,9 @@ function openAny(id, fromEl) {
 
 function openSys(id, fromEl) {
   const def = SYS[id];
-  track('app_open', { app: id, app_name: id.charAt(0).toUpperCase() + id.slice(1) });
+  if (!quiet) track('app_open', { app: id, app_name: id.charAt(0).toUpperCase() + id.slice(1) });
   if (def.action) { def.action(); return; }
-  if (isNarrow()) { openSheetSys(id); return; }
+  if (isNarrow() && !quiet) { openSheetSys(id); return; }
   renderSys(els.sysBody, id);
   els.sysBody.scrollTop = 0;
   launch(els.sys, id, fromEl);
@@ -699,16 +699,15 @@ function openSys(id, fromEl) {
 
 let hinted = false;
 function openApp(app, index, fromEl, screen) {
-  showInfo(app, index);
-  track('app_open', { app: app.id, app_name: app.name });
-  if (isNarrow()) { openSheetSys(app.id, app); return; }
+  if (!quiet) track('app_open', { app: app.id, app_name: app.name });
+  if (isNarrow() && !quiet) { openSheetSys(app.id, app); return; }
   const ui = APP_UI[app.id];
   nav.app = app.id;
   nav.stack = [];
   els.appStack.replaceChildren();
   showScreen(screen || ui.start, 'reset');
   launch(els.app, app.id, fromEl);
-  if (!hinted) { // the first time, point out what can be tapped
+  if (!hinted && !quiet) { // the first time, point out what can be tapped
     hinted = true;
     els.app.classList.add('hint');
     setTimeout(() => els.app.classList.remove('hint'), 3200);
@@ -742,7 +741,7 @@ function showScreen(screen, mode) {
     el.animate([{ transform: 'translateX(100%)' }, { transform: 'none' }], PUSH);
     top.el.animate([{ transform: 'none' }, { transform: 'translateX(-30%)' }], { ...PUSH, fill: 'forwards' });
     nav.stack.push({ screen, el });
-    el.querySelector('button')?.focus({ preventScroll: true });
+    if (!quiet) el.querySelector('button')?.focus({ preventScroll: true });
     return;
   }
   // tab switch / reset: the tab's root replaces everything, instantly (as UITabBarController does)
@@ -750,7 +749,7 @@ function showScreen(screen, mode) {
   nav.stack = [{ screen, el }];
   if (mode === 'tab') {
     const activeTab = el.querySelector('[data-act="tab:' + screen + '"]');
-    (activeTab || el.querySelector('button'))?.focus({ preventScroll: true });
+    if (!quiet) (activeTab || el.querySelector('button'))?.focus({ preventScroll: true });
   }
 }
 function popScreen(fromX = 0) {
@@ -759,7 +758,7 @@ function popScreen(fromX = 0) {
   const under = nav.stack[nav.stack.length - 1];
   top.el.inert = true;
   under.el.inert = false;
-  under.el.querySelector('[data-act="push:' + top.screen + '"]')?.focus({ preventScroll: true });
+  if (!quiet) under.el.querySelector('[data-act="push:' + top.screen + '"]')?.focus({ preventScroll: true });
   setBar(under.screen);
   under.el.getAnimations().forEach((a) => a.cancel());
   under.el.classList.remove('under');
@@ -842,10 +841,8 @@ function goHome() {
     { transform: iconTransform(id), borderRadius: '110px', opacity: 0 },
   ], { duration: duration(460), easing: EASE_CLOSE }).onfinish = () => { if (current?.layer !== layer) layer.hidden = true; };
   const homeIcon = els.home.querySelector('[data-open="' + id + '"]') || els.pill;
-  (phoneOpener?.isConnected && !phoneOpener.closest('[hidden], [inert]') && phoneOpener !== document.body ? phoneOpener : homeIcon).focus({ preventScroll: true });
+  if (!quiet) (phoneOpener?.isConnected && !phoneOpener.closest('[hidden], [inert]') && phoneOpener !== document.body ? phoneOpener : homeIcon).focus({ preventScroll: true });
   phoneOpener = null;
-  updateLauncher(null);
-  showInfo(null);
 }
 
 // ---------- Full-screen sheet on phones ----------
@@ -861,25 +858,9 @@ function openSheetSys(id, app) {
 }
 els.sheet.addEventListener('close', () => {
   els.sheetSys.hidden = true;
-  showInfo(null);
-  updateLauncher(null);
 });
 
-const launchLinks = document.querySelectorAll('[data-launch]');
-function updateLauncher(id) {
-  launchLinks.forEach((link) => {
-    if (link.dataset.launch === id) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
-  });
-}
-launchLinks.forEach((link) => link.addEventListener('click', (event) => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  unlock();
-  openAny(link.dataset.launch, link);
-}));
-$('printResume').hidden = false;
-$('printResume').addEventListener('click', () => window.print());
+document.querySelectorAll('[data-print]').forEach((b) => { b.hidden = false; b.addEventListener('click', () => window.print()); });
 $('copyEmail').hidden = false;
 $('copyEmail').addEventListener('click', () => {
   copyText(EMAIL, T('email_copied'), (msg) => { $('copyStatus').textContent = msg; }, T('copy_manual'));
@@ -891,12 +872,6 @@ els.screen.addEventListener('click', (e) => {
   const t = e.target.closest('[data-open]');
   if (!t || !els.screen.contains(t)) return;
   openAny(t.dataset.open, t.querySelector('img') || t);
-});
-els.screen.addEventListener('mouseover', (e) => {
-  const t = e.target.closest('.app-icon[data-open]');
-  if (!t || current) return;
-  const i = APPS.findIndex((a) => a.id === t.dataset.open);
-  if (i >= 0) showInfo(APPS[i], i);
 });
 
 $('sysBack').addEventListener('click', goHome);
@@ -937,3 +912,200 @@ document.addEventListener('keydown', (e) => {
   if (!els.spot.hidden) closeSpot();
   else if (current) goHome();
 });
+
+// ---------- Pair: the page and the phone show the same thing ----------
+const pairCaption = $('pairCaption');
+const rows = [...document.querySelectorAll('.work-row')];
+const followTargets = [...rows, $('experience')].filter((el) => el && el.closest('.pair'));
+const wide = window.matchMedia('(min-width: 1051px)');
+const P = { demo: false, token: 0, hover: false, line: null };   // line = what the reading line last pointed at
+const topScreen = () => (nav.stack.length ? nav.stack[nav.stack.length - 1].screen : null);
+const inApp = () => Boolean(current && current.layer === els.app);
+
+function syncPair() {                                    // phone -> page
+  const id = inApp() ? nav.app : null;
+  const scr = id ? topScreen() : null;
+  rows.forEach((row) => {
+    row.toggleAttribute('data-active', row.dataset.app === id);
+    row.querySelectorAll('[data-screen]').forEach((a) => {
+      if (row.dataset.app === id && a.dataset.screen === scr) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  });
+  pairCaption.textContent = id ? `${NAMES[id]} — ${T(APP_UI[id].screens[scr].label)}` : current ? NAMES[current.id] : T('phone_label');
+}
+new MutationObserver(syncPair).observe(els.appStack, { childList: true });
+new MutationObserver(syncPair).observe(els.screen, { attributes: true, attributeFilter: ['class'] });
+
+function showInPhone(appId, screen) {                    // page -> phone
+  const i = APPS.findIndex((a) => a.id === appId);
+  quietly(() => {
+    unlock();
+    if (!(inApp() && nav.app === appId)) { openApp(APPS[i], i, null, screen); return; }
+    if (!screen || topScreen() === screen) return;
+    const at = nav.stack.findIndex((s) => s.screen === screen);
+    if (at >= 0 && at === nav.stack.length - 2) popScreen();
+    else if (at >= 0) showScreen(screen, 'tab');
+    else showScreen(screen, nav.stack[nav.stack.length - 1].el.querySelector(`[data-act="push:${screen}"]`) ? 'push' : 'tab');
+  });
+  syncPair();
+}
+
+// The row under the reading line drives the phone. The page only listens to scroll; it never controls it.
+// Pointing counts only once the pointer has travelled 12 px since the page last scrolled, so rows that
+// slide under a resting pointer do not fight the reading line.
+const ptr = { x: 0, y: 0, ax: 0, ay: 0, seen: false };
+addEventListener('pointermove', (e) => {
+  if (!ptr.seen) { ptr.seen = true; ptr.ax = e.clientX; ptr.ay = e.clientY; }
+  ptr.x = e.clientX; ptr.y = e.clientY;
+}, { capture: true, passive: true });
+const pointing = () => Math.hypot(ptr.x - ptr.ax, ptr.y - ptr.ay) > 12;
+
+let followRaf = 0;
+function follow() {
+  followRaf = 0;
+  if (!wide.matches) return;
+  if (P.demo) { if (scrollY > 140) stopDemo(); else return; }
+  if (P.hover || $('phone').querySelector(':focus-visible')) return;      // someone is using the phone
+  const y = innerHeight * 0.42;
+  const started = followTargets.filter((el) => el.getBoundingClientRect().top <= y);
+  const target = started[started.length - 1];                             // the last row the line has reached; gaps between sections keep it
+  const id = target ? target.dataset.app || 'experience' : null;
+  if (id === P.line) return;                                              // act only when the line reaches another row
+  P.line = id;
+  if (id === 'experience') { quietly(() => { unlock(); openSys('experience'); }); syncPair(); }
+  else if (id) showInPhone(id);
+  else if (current && !els.screen.classList.contains('locked')) { quietly(goHome); syncPair(); }
+}
+addEventListener('scroll', () => {
+  ptr.ax = ptr.x; ptr.ay = ptr.y;
+  if (!followRaf) followRaf = requestAnimationFrame(follow);
+}, { passive: true });
+addEventListener('load', () => { if (scrollY > 140) follow(); });   // deep links and restored scroll
+
+let intent = 0;
+let intentRow = null;
+rows.forEach((row) => {
+  const id = row.dataset.app;
+  const drive = (screen) => { stopDemo(); showInPhone(id, screen); };
+  row.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || !wide.matches || intentRow === row || !pointing()) return;
+    if (inApp() && nav.app === id) return;
+    clearTimeout(intent);
+    intentRow = row;
+    intent = setTimeout(() => { intentRow = null; drive(); }, 140);
+  });
+  row.addEventListener('pointerleave', () => { if (intentRow === row) { clearTimeout(intent); intentRow = null; } });
+  row.addEventListener('focusin', (e) => {
+    if (!wide.matches || e.target.matches('[data-screen]:not(:focus-visible)')) return;   // a mouse click on a thumbnail is handled by its click
+    drive();
+  });
+  row.querySelectorAll('[data-screen]').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;          // modified clicks open the image
+    if (!wide.matches && !gallery.showModal) return;
+    e.preventDefault();
+    if (wide.matches) drive(a.dataset.screen);
+    else { stopDemo(); openGallery(SHOTS.find((s) => s.app === id && s.screen === a.dataset.screen)); }
+  }));
+});
+$('phone').addEventListener('pointerenter', () => { P.hover = true; });
+$('phone').addEventListener('pointerleave', () => { P.hover = false; });
+syncPair();
+
+// ---------- Demo: one pass through the nine screens ----------
+const pairRail = $('stage');
+const pairToggle = $('pairToggle');
+const touch = Object.assign(document.createElement('span'), { className: 'touch' });
+touch.setAttribute('aria-hidden', 'true');
+els.screen.append(touch);
+
+const DEMO = [['magnit', ['tab:catalog', 'tab:cart']], ['sawab', ['push:product', 'push:cart']], ['camping', ['push:category', 'push:topic']]];
+const STOP = Symbol('stop');
+const alive = (tok) => { if (tok !== P.token) throw STOP; };
+const sleep = (ms, tok) => new Promise((res, rej) => setTimeout(() => (tok === P.token ? res() : rej(STOP)), ms));
+const preload = (src) => new Promise((res) => { const im = new Image(); im.onload = im.onerror = res; im.src = src; setTimeout(res, 2500); });
+
+function renderDemo() {
+  pairRail.toggleAttribute('data-demo', P.demo);
+  pairToggle.querySelector('span').textContent = T(P.demo ? 'demo_pause' : 'demo_play');
+  pairToggle.querySelector('path').setAttribute('d', P.demo ? 'M1.5 1h2.5v8H1.5zM6 1h2.5v8H6z' : 'M2 1l7 4-7 4z');
+}
+function stopDemo() {
+  if (!P.demo) return;
+  P.token++; P.demo = false;
+  touch.classList.remove('on', 'down');
+  renderDemo();
+}
+async function tap(pt, tok) {
+  if (!pt) return;
+  touch.style.transform = `translate(${pt.x}px, ${pt.y}px)`;
+  touch.classList.add('on');
+  await sleep(520, tok);
+  touch.classList.add('down');
+  touch.style.transform = `translate(${pt.x}px, ${pt.y}px) scale(0.78)`;
+  await sleep(130, tok);
+  touch.classList.remove('down');
+  touch.style.transform = `translate(${pt.x}px, ${pt.y}px)`;
+}
+async function runDemo() {
+  const tok = ++P.token;
+  P.demo = true; renderDemo();
+  try {
+    if (els.screen.classList.contains('locked')) { await sleep(1300, tok); quietly(unlock); await sleep(950, tok); }
+    else if (current) { quietly(goHome); await sleep(700, tok); }
+    for (const [id, steps] of DEMO) {
+      const i = APPS.findIndex((a) => a.id === id);
+      const ui = APP_UI[id];
+      await preload(screenSrc(id, ui.start)); alive(tok);
+      await tap(iconCenter(id), tok);
+      quietly(() => openApp(APPS[i], i)); touch.classList.remove('on');
+      await sleep(1900, tok);
+      for (const step of steps) {
+        const [mode, screen] = step.split(':');
+        const hot = ui.screens[topScreen()].hot.find((h) => h[4] === step);
+        await preload(screenSrc(id, screen)); alive(tok);
+        await tap(hot && { x: hot[0] + hot[2] / 2, y: hot[1] + hot[3] / 2 }, tok);
+        quietly(() => showScreen(screen, mode)); touch.classList.remove('on');
+        await sleep(1800, tok);
+      }
+      await tap({ x: 201, y: 861 }, tok);                       // the home indicator
+      quietly(goHome); touch.classList.remove('on');
+      await sleep(950, tok);
+    }
+    P.demo = false; renderDemo();
+  } catch (e) { if (e !== STOP) throw e; }
+}
+
+pairToggle.hidden = false;
+pairToggle.addEventListener('click', () => (P.demo ? stopDemo() : runDemo()));
+
+// Any touch or key inside the phone hands control back to the visitor.
+['pointerdown', 'keydown'].forEach((type) => $('phone').addEventListener(type, () => {
+  const stray = isNarrow() && inApp();        // on narrow screens only the demo can leave an app open in the phone
+  if (!P.demo && !stray) return;
+  const app = inApp() ? APPS.find((a) => a.id === nav.app) : null;
+  stopDemo();
+  if (!isNarrow()) return;
+  // Narrow screens: an app inside the small phone is too small to use. Put the phone back and, if this
+  // turns out to be a tap, open that app in the sheet. The sheet waits for the click: opened on
+  // pointerdown it would sit under the finger and receive the click itself.
+  quietly(goHome);
+  const finish = (e) => { e.stopPropagation(); e.preventDefault(); if (app) openApp(app, APPS.indexOf(app)); };
+  $('phone').addEventListener('click', finish, { capture: true, once: true });
+  setTimeout(() => $('phone').removeEventListener('click', finish, true), 700);
+}, true));
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopDemo(); });
+
+// Start by itself once per session, only when it is welcome.
+const session = { get: (k) => { try { return sessionStorage.getItem(k); } catch (_) { return '1'; } }, set: (k) => { try { sessionStorage.setItem(k, '1'); } catch (_) { /* private mode */ } } };
+new IntersectionObserver((entries) => {
+  const entry = entries[entries.length - 1];
+  if (P.demo && entry.intersectionRatio < 0.4) { stopDemo(); return; }
+  if (entry.intersectionRatio < 0.6 || P.demo || session.get('demo')) return;
+  if (reducedMotion.matches || navigator.connection?.saveData || document.hidden) return;
+  if (!els.screen.classList.contains('locked')) return;          // the visitor already used the phone
+  if (wide.matches && scrollY > 140) return;                     // arrived mid-page: the pair is in charge
+  session.set('demo');
+  runDemo();
+}, { threshold: [0, 0.4, 0.6] }).observe($('phone'));
+renderDemo();

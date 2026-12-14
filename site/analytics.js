@@ -26,14 +26,15 @@ const GA_ID = 'G-72CC3FVBPZ'; // GA4 property "elbek-mirzamakhmudov.uz", web str
   }
   window.track = track;
 
-  // App launches are recorded by the phone and launcher in app.js.
+  // App launches are recorded by the phone in app.js.
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
     if (!a) return;
     const href = a.getAttribute('href');
-    const card = a.closest('.app-card');
-    const app = (card ? card.querySelector('h3')?.textContent : document.getElementById('infoTitle')?.textContent || '').split(' —')[0];
-    const where = card ? 'apps_section' : 'phone_panel';
+    const row = a.closest('.work-row');
+    const crumb = document.querySelector('.study-crumb [aria-current="page"]');
+    const app = ((row ? row.querySelector('h3') : crumb)?.textContent || '').trim();
+    const where = row ? 'apps_section' : crumb ? 'case_study' : 'other';
     if (/apps\.apple\.com/.test(href)) track('store_click', { app_name: app, store: 'app_store', placement: where });
     else if (/play\.google\.com/.test(href)) track('store_click', { app_name: app, store: 'google_play', placement: where });
     else if (/\.pdf$/i.test(href)) track('cv_download');

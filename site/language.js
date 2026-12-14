@@ -30,7 +30,7 @@
 
   const suggestion = document.getElementById('languageSuggestion');
   if (!suggestion || explicit || saved || location.pathname !== '/') return;
-  const labels = {ru: 'Открыть портфолио на русском', uz: 'Portfolioni o‘zbekcha ko‘rish'};
+  const labels = {ru: 'Открыть портфолио на русском', uz: 'Portfolioni oʻzbekcha koʻrish'};
   function suggest(lang) {
     if (!Object.hasOwn(labels, lang)) return;
     suggestion.href = paths[lang] + location.search + location.hash;

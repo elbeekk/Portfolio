@@ -8,21 +8,23 @@
   <link rel="stylesheet" href="/fonts.css?v={{v}}">
   <link rel="stylesheet" href="/styles.css?v={{v}}">
   <script src="/analytics.js?v={{v}}" defer></script>
+  <script src="/site.js?v={{v}}" defer></script>
 </head>
-<body class="study">
+<body class="study" data-email="{{email}}">
   <a class="skip" href="#project">{{skip}}</a>
   {{header}}
   <main id="project" class="wrap">
-    <nav class="study-crumb" aria-label="{{breadcrumb}}"><a href="{{home}}">{{portfolio_label}}</a><span aria-hidden="true">/</span><span aria-current="page">{{project_name}}</span></nav>
+    <nav class="study-crumb" aria-label="{{breadcrumb}}"><a href="{{home}}">{{portfolio_label}}</a><span aria-hidden="true">/</span><span aria-current="page">{{project_name}}</span><a class="study-author" rel="author" href="{{home}}#about">{{brand}}</a></nav>
     <article>
       <header class="study-intro">
         <div>
-          <p class="eyebrow">{{stack}} · {{platforms}}</p>
+          <p class="work-kicker">{{kicker}}</p>
           <h1>{{heading}}</h1>
           <p class="lede">{{intro}}</p>
-          <a class="study-author" rel="author" href="{{home}}#about">{{brand}}</a>
+          <dl class="study-facts">{{facts}}</dl>
+          <p class="study-actions">{{stores}}</p>
         </div>
-        <div class="study-art art-{{slug}}"><img src="/assets/screens/{{slug}}-{{cover}}.webp" alt="{{cover_alt}}" width="804" height="1748" fetchpriority="high"></div>
+        <div class="study-device"><img src="/assets/screens/{{slug}}-{{cover}}.webp" alt="{{cover_alt}}" width="804" height="1748" fetchpriority="high"></div>
       </header>
       <section class="study-story">
         <h2>{{section}}</h2>
@@ -32,10 +34,40 @@
         <h2 id="screens-heading">{{screens_heading}}</h2>
         <div class="study-frames">{{figures}}</div>
       </section>
-      <div class="study-stores"><h2>{{app_stores}}</h2>{{stores}}</div>
     </article>
-    <nav class="study-more" aria-label="{{other_projects}}"><h2>{{other_projects}}</h2>{{related}}</nav>
+    <nav class="study-more" aria-label="{{other_projects}}">
+      <a class="study-next" href="{{home}}work/{{next_slug}}/">
+        <small>{{next_project}}</small>
+        <img src="/assets/ios/icon-{{next_slug}}.webp" width="56" height="56" alt="">
+        <span><b>{{next_name}}</b><span class="study-next-purpose">{{next_purpose}}</span></span>
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </a>
+      <p class="study-all">{{related}}<a href="{{home}}#apps">{{all_work}}</a></p>
+    </nav>
+    <section class="contact" aria-labelledby="study-contact-h">
+      <div class="contact-panel">
+        <div>
+          <p class="eyebrow">{{nav_contact}}</p>
+          <h2 id="study-contact-h">{{contact_h}}</h2>
+          <p>{{contact_intro}}</p>
+          <div class="contact-social"><a rel="me" href="https://www.linkedin.com/in/elbek-m">LinkedIn <span aria-hidden="true">↗</span></a><a rel="me" href="https://github.com/elbeekk">GitHub <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="contact-actions"><a class="contact-email" href="mailto:{{email}}">{{email}} <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
   </main>
   {{footer}}
+  <dialog class="gallery" id="studyBox" aria-label="{{screens_heading}}">
+    <div class="gallery-head">
+      <div></div>
+      <button type="button" class="round-control" data-close aria-label="{{close_gallery}}" autofocus>×</button>
+    </div>
+    <div class="gallery-view"><img width="804" height="1748" alt="" draggable="false"></div>
+    <div class="gallery-controls">
+      <button type="button" class="round-control" data-prev aria-label="{{prev_screen}}">←</button>
+      <span role="status" aria-live="polite"></span>
+      <button type="button" class="round-control" data-next aria-label="{{next_screen}}">→</button>
+    </div>
+  </dialog>
 </body>
 </html>

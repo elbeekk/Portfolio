@@ -126,9 +126,16 @@ def project_values(slug, projects, lang, strings):
         figures.append(f'<figure><a href="{src}" aria-label="{ESC(strings["open_image"])} · {caption}">'
                        f'<img src="{src}" width="804" height="1748" alt="{caption}" loading="lazy"></a>'
                        f'<figcaption>{caption}</figcaption></figure>')
-    stores = f'<a href="{ESC(project["ios"])}">App Store</a>'
+    stores = (f'<a class="btn btn-solid" href="{ESC(project["ios"])}" rel="noopener">App Store'
+              '<span class="btn-arrow" aria-hidden="true">↗</span></a>')
     if 'android' in project:
-        stores += f'<a href="{ESC(project["android"])}">Google Play</a>'
+        stores += f'<a class="text-link" href="{ESC(project["android"])}" rel="noopener">Google Play ↗</a>'
+    outcome = {'magnit': ('App Store', strings['magnit_rating']), 'sawab': (strings['fact_release'], copy.get('release', '')),
+               'camping': (strings['award'], strings['ssc_rating'])}[slug]
+    facts = [(strings['fact_role'], copy['role']), (strings['fact_platforms'], project['platforms']),
+             (strings['built_with'], project['stack']), outcome]
+    keys = list(projects)
+    nxt = keys[(keys.index(slug) + 1) % len(keys)]
     cover = project['screens'][1]
     values.update(
         slug=slug, cover=cover, cover_alt=ESC(copy['captions'][1]), project_name=ESC(project['name']),
@@ -137,7 +144,10 @@ def project_values(slug, projects, lang, strings):
         og_type='article', og_image=SITE + screenshot(slug, cover), og_image_alt=ESC(copy['captions'][1]),
         og_width='804', og_height='1748', twitter_card='summary', figures='\n'.join(figures), stores=stores,
         related=''.join(f'<a href="{page_path(lang, key)}">{ESC(other[lang]["heading"])}</a>'
-                        for key, other in projects.items() if key != slug),
+                        for key, other in projects.items() if key not in (slug, nxt)),
+        kicker=ESC(strings[f'{slug}_kicker']),
+        facts=''.join(f'<div><dt>{ESC(dt)}</dt><dd>{ESC(dd)}</dd></div>' for dt, dd in facts),
+        next_slug=nxt, next_name=ESC(projects[nxt]['name']), next_purpose=ESC(strings[f'{nxt}_purpose']),
     )
     return values
 
@@ -148,7 +158,7 @@ def main():
     templates = {name: (SRC / f'{name}.html').read_text().strip()
                  for name in ('page', 'project', 'search-head', 'header', 'footer')}
     email = ESC(contact_email())
-    assets = ['fonts.css', 'styles.css', 'language.js', 'app.js', 'analytics.js']
+    assets = ['fonts.css', 'styles.css', 'language.js', 'site.js', 'app.js', 'analytics.js']
     digest = hashlib.sha256((SRC / 'i18n.json').read_bytes())
     for asset in assets:
         digest.update((OUT / asset).read_bytes())
