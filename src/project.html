@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   {{search_head}}
-  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts.css?v={{v}}">
   <link rel="stylesheet" href="/styles.css?v={{v}}">
   <script src="/analytics.js?v={{v}}" defer></script>
@@ -14,46 +13,39 @@
   <a class="skip" href="#project">{{skip}}</a>
   {{header}}
   <main id="project" class="wrap">
-    <nav class="study-crumb" aria-label="{{breadcrumb}}"><a href="{{home}}">{{portfolio_label}}</a><span aria-hidden="true">/</span><span aria-current="page">{{project_name}}</span><a class="study-author" rel="author" href="{{home}}#about">{{brand}}</a></nav>
+    <nav class="study-crumb" aria-label="{{breadcrumb}}"><a href="{{home}}">{{portfolio_label}}</a><span aria-hidden="true">/</span><span aria-current="page">{{project_name}}</span></nav>
     <article>
       <header class="study-intro">
         <div>
-          <p class="work-kicker">{{kicker}}</p>
           <h1>{{heading}}</h1>
           <p class="lede">{{intro}}</p>
           <dl class="study-facts">{{facts}}</dl>
-          <p class="study-actions">{{stores}}</p>
+          <p class="study-actions links">{{stores}}</p>
         </div>
         <div class="study-device"><img src="/assets/screens/{{slug}}-{{cover}}.webp" alt="{{cover_alt}}" width="804" height="1748" fetchpriority="high"></div>
       </header>
       <section class="study-story">
         <h2>{{section}}</h2>
-        <div><p>{{body}}</p><p>{{flow}}</p></div>
+        <p>{{body}}</p>
+        <p>{{flow}}</p>
       </section>
       <section aria-labelledby="screens-heading" class="study-screens">
         <h2 id="screens-heading">{{screens_heading}}</h2>
         <div class="study-frames">{{figures}}</div>
       </section>
     </article>
-    <nav class="study-more" aria-label="{{other_projects}}">
-      <a class="study-next" href="{{home}}work/{{next_slug}}/">
-        <small>{{next_project}}</small>
-        <img src="/assets/ios/icon-{{next_slug}}.webp" width="56" height="56" alt="">
-        <span><b>{{next_name}}</b><span class="study-next-purpose">{{next_purpose}}</span></span>
-        <span class="btn-arrow" aria-hidden="true">→</span>
-      </a>
-      <p class="study-all">{{related}}<a href="{{home}}#apps">{{all_work}}</a></p>
+    <nav class="study-more" aria-labelledby="more-heading">
+      <h2 id="more-heading">{{other_projects}}</h2>
+      <p class="links">{{related}}<a href="{{home}}#apps">{{all_work}}</a></p>
     </nav>
     <section class="contact" aria-labelledby="study-contact-h">
-      <div class="contact-panel">
-        <div>
-          <p class="eyebrow">{{nav_contact}}</p>
-          <h2 id="study-contact-h">{{contact_h}}</h2>
-          <p>{{contact_intro}}</p>
-          <div class="contact-social"><a rel="me" href="https://www.linkedin.com/in/elbek-m">LinkedIn <span aria-hidden="true">↗</span></a><a rel="me" href="https://github.com/elbeekk">GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="contact-actions"><a class="contact-email" href="mailto:{{email}}">{{email}} <span aria-hidden="true">↗</span></a></div>
-      </div>
+      <h2 id="study-contact-h">{{nav_contact}}</h2>
+      <p>{{contact_intro}}</p>
+      <p class="links">
+        <a class="contact-email" href="mailto:{{email}}">{{email}}</a>
+        <a rel="me" href="https://www.linkedin.com/in/elbek-m">LinkedIn</a>
+        <a rel="me" href="https://github.com/elbeekk">GitHub</a>
+      </p>
     </section>
   </main>
   {{footer}}

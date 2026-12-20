@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   {{search_head}}
-  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/sf-pro.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts.css?v={{v}}">
   <link rel="stylesheet" href="/styles.css?v={{v}}">
@@ -23,20 +22,16 @@
     <div class="pair wrap">
     <section class="hero">
       <div class="intro">
-        <p class="eyebrow hero-role">{{role}}</p>
-        <h1>{{h1_a}} <em>{{h1_b}}</em></h1>
+        <p class="hero-role">{{role}}</p>
+        <h1>{{h1_a}} {{h1_b}}</h1>
         <p class="lede">{{lede}}</p>
-        <dl class="proof">
-          <div><dt>{{award}}</dt><dd>{{proof_ssc}}</dd></div>
-          <div><dt>{{award}}</dt><dd>{{proof_hack}}</dd></div>
-          <div><dt>{{education}}</dt><dd>{{proof_academy}}</dd></div>
-          <div><dt>App Store</dt><dd>{{proof_rating}}</dd></div>
-        </dl>
-        <div class="actions">
-          <a class="btn btn-solid" href="mailto:{{email}}">{{btn_email}}<span class="btn-arrow" aria-hidden="true">→</span></a>
+        <p class="links">
+          <a href="mailto:{{email}}">{{btn_email}}</a>
+          <a rel="me" href="https://www.linkedin.com/in/elbek-m">LinkedIn</a>
+          <a rel="me" href="https://github.com/elbeekk">GitHub</a>
           <button class="text-link" type="button" data-print hidden>{{print_resume}}</button>
-        </div>
-        <p class="availability"><span>{{available_short}}</span><span>{{tz_val}}<b class="js-tk-time"></b></span></p>
+        </p>
+        <p class="availability"><span>{{available_short}}</span><span>{{tz_val}}</span></p>
         <a id="languageSuggestion" class="lang-suggestion" hidden></a>
         <p class="print-contact"><a href="mailto:{{email}}">{{email}}</a> · <a href="{{url}}">elbek-mirzamakhmudov.uz</a><br>
           <a href="https://github.com/elbeekk">github.com/elbeekk</a> · <a href="https://www.linkedin.com/in/elbek-m">linkedin.com/in/elbek-m</a></p>
@@ -111,7 +106,7 @@
                         <div class="widget stack-w">
                           <div class="sw-head">{{tech_head}}</div>
                           <div class="sw-chips">
-                            <span>Swift</span><span>SwiftUI</span><span>Flutter</span><span>Dart</span><span>Bloc</span><span>Firebase</span><span>Dio</span><span>Freezed</span>
+                            <span>Swift</span><span>SwiftUI</span><span>UIKit</span><span>Flutter</span><span>Dart</span><span>Bloc</span><span>Firebase</span><span>Dio</span><span>Freezed</span>
                           </div>
                           <div class="sw-foot">{{tech_foot}}</div>
                         </div>
@@ -168,38 +163,32 @@
       <h2 id="work-heading">{{work_h}}</h2>
       <ol class="work">
         <li class="work-row" id="magnit" data-app="magnit">
-          <span class="work-n" aria-hidden="true">01</span>
           <div class="work-body">
-            <p class="work-kicker">{{magnit_kicker}}</p>
             <h3><a href="{{home}}work/magnit/"><img class="work-icon" src="/assets/ios/icon-magnit.webp" width="40" height="40" alt=""><span>Magnit</span></a></h3>
             <p class="purpose">{{magnit_purpose}}</p>
             <p class="case">{{magnit_case}}</p>
-            <ul class="work-meta"><li>Flutter</li><li>iOS / Android</li><li class="is-proof">{{magnit_rating}}</li></ul>
-            <p class="work-links"><a class="study-link" href="{{home}}work/magnit/">{{magnit_link}} <span aria-hidden="true">→</span></a><a href="https://apps.apple.com/app/id6739335893" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=uz.aigroup.magnit.android" rel="noopener">Google Play</a></p>
+            <ul class="work-meta"><li>Flutter</li><li>iOS / Android</li><li>{{magnit_rating}}</li></ul>
+            <p class="links"><a href="{{home}}work/magnit/">{{magnit_link}}</a><a href="https://apps.apple.com/app/id6739335893" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=uz.aigroup.magnit.android" rel="noopener">Google Play</a></p>
           </div>
           <ul class="work-screens"><li><a href="/assets/screens/magnit-home.webp" data-screen="home" aria-controls="phone" aria-label="Magnit — {{shot_home}}"><img src="/assets/screens/magnit-home.webp" width="804" height="1748" alt="" loading="lazy" decoding="async"></a></li><li><a href="/assets/screens/magnit-catalog.webp" data-screen="catalog" aria-controls="phone" aria-label="Magnit — {{shot_catalog}}"><img src="/assets/screens/magnit-catalog.webp" width="804" height="1748" alt="" loading="lazy" decoding="async"></a></li><li><a href="/assets/screens/magnit-cart.webp" data-screen="cart" aria-controls="phone" aria-label="Magnit — {{shot_cart}}"><img src="/assets/screens/magnit-cart.webp" width="804" height="1748" alt="" loading="lazy" decoding="async"></a></li></ul>
         </li>
         <li class="work-row" id="sawab" data-app="sawab">
-          <span class="work-n" aria-hidden="true">02</span>
           <div class="work-body">
-            <p class="work-kicker">{{sawab_kicker}}</p>
             <h3><a href="{{home}}work/sawab/"><img class="work-icon" src="/assets/ios/icon-sawab.webp" width="40" height="40" alt=""><span>Sawab</span></a></h3>
             <p class="purpose">{{sawab_purpose}}</p>
             <p class="case">{{sawab_case}}</p>
-            <ul class="work-meta"><li>Flutter</li><li>iOS / Android</li><li class="is-proof">{{sawab_rating}}</li></ul>
-            <p class="work-links"><a class="study-link" href="{{home}}work/sawab/">{{sawab_link}} <span aria-hidden="true">→</span></a><a href="https://apps.apple.com/app/id6760175448" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=app.sawab.com" rel="noopener">Google Play</a></p>
+            <ul class="work-meta"><li>Flutter</li><li>iOS / Android</li><li>{{sawab_rating}}</li></ul>
+            <p class="links"><a href="{{home}}work/sawab/">{{sawab_link}}</a><a href="https://apps.apple.com/app/id6760175448" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=app.sawab.com" rel="noopener">Google Play</a></p>
           </div>
           <ul class="work-screens"><li><a href="/assets/screens/sawab-home.webp" data-screen="home" aria-controls="phone" aria-label="Sawab — {{shot_home}}"><img src="/assets/screens/sawab-home.webp" width="804" height="1748" alt="" loading="lazy" decoding="async"></a></li><li><a href="/assets/screens/sawab-product.webp" data-screen="product" aria-controls="phone" aria-label="Sawab — {{shot_box}}"><img src="/assets/screens/sawab-product.webp" width="804" height="1748" alt="" loading="lazy" decoding="async"></a></li><li><a href="/assets/screens/sawab-cart.webp" data-screen="cart" aria-controls="phone" aria-label="Sawab — {{shot_cart}}"><img src="/assets/screens/sawab-cart.webp" width="804" height="1748" alt="" loading="lazy" decoding="async"></a></li></ul>
         </li>
         <li class="work-row" id="camping" data-app="camping">
-          <span class="work-n" aria-hidden="true">03</span>
           <div class="work-body">
-            <p class="work-kicker">{{camping_kicker}}</p>
             <h3><a href="{{home}}work/camping/"><img class="work-icon" src="/assets/ios/icon-camping.webp" width="40" height="40" alt=""><span>Camping</span></a></h3>
             <p class="purpose">{{camping_purpose}}</p>
             <p class="case">{{camping_case}}</p>
-            <ul class="work-meta"><li>SwiftUI</li><li>iPhone / iPad</li><li class="is-proof">{{ssc_rating}}</li></ul>
-            <p class="work-links"><a class="study-link" href="{{home}}work/camping/">{{camping_link}} <span aria-hidden="true">→</span></a><a href="https://apps.apple.com/app/id6761032968" rel="noopener">App Store</a></p>
+            <ul class="work-meta"><li>SwiftUI</li><li>iPhone / iPad</li><li>{{ssc_rating}}</li></ul>
+            <p class="links"><a href="{{home}}work/camping/">{{camping_link}}</a><a href="https://apps.apple.com/app/id6761032968" rel="noopener">App Store</a></p>
           </div>
           <ul class="work-screens"><li><a href="/assets/screens/camping-home.webp" data-screen="home" aria-controls="phone" aria-label="Camping — {{shot_guide}}"><img src="/assets/screens/camping-home.webp" width="804" height="1748" alt="" loading="lazy" decoding="async"></a></li><li><a href="/assets/screens/camping-category.webp" data-screen="category" aria-controls="phone" aria-label="Camping — {{shot_category}}"><img src="/assets/screens/camping-category.webp" width="804" height="1748" alt="" loading="lazy" decoding="async"></a></li><li><a href="/assets/screens/camping-topic.webp" data-screen="topic" aria-controls="phone" aria-label="Camping — {{shot_topic}}"><img src="/assets/screens/camping-topic.webp" width="804" height="1748" alt="" loading="lazy" decoding="async"></a></li></ul>
         </li>
@@ -213,19 +202,25 @@
           <h3 class="sr-only">{{about_h}}</h3>
           <p>{{profile_intro}}</p>
         </div>
-        <button class="btn btn-outline" type="button" id="printResume" data-print hidden>{{print_resume}}<span class="btn-arrow" aria-hidden="true">↗</span></button>
       </div>
       <div class="career">
-        <div class="tech"><span id="tech-h">{{tech_head}}</span>
-          <ul aria-labelledby="tech-h"><li>Swift</li><li>SwiftUI</li><li>Flutter</li><li>Dart</li><li>Bloc</li><li>Firebase</li><li>Dio</li><li>Freezed</li></ul>
+        <div class="skills"><h3 class="sub-h" id="tech-h">{{tech_head}}</h3>
+          <dl aria-labelledby="tech-h">
+            <div><dt>{{sk_flutter}}</dt><dd>{{sk_flutter_v}}</dd></div>
+            <div><dt>{{sk_native}}</dt><dd>{{sk_native_v}}</dd></div>
+            <div><dt>{{sk_data}}</dt><dd>{{sk_data_v}}</dd></div>
+            <div><dt>{{sk_test}}</dt><dd>{{sk_test_v}}</dd></div>
+            <div><dt>{{sk_quality}}</dt><dd>{{sk_quality_v}}</dd></div>
+            <div><dt>{{sk_features}}</dt><dd>{{sk_features_v}}</dd></div>
+          </dl>
         </div>
         <ol class="timeline">
           <li><span class="when">{{when_magnit}}</span><div><b>Magnit</b><span>{{exp_magnit}}</span></div></li>
-          <li><span class="when">{{now}}</span><div><b>Sawab</b><span>{{exp_sawab}}</span></div></li>
+          <li><span class="when">{{when_sawab}}</span><div><b>Sawab</b><span>{{exp_sawab}}</span></div></li>
         </ol>
         <h3 class="sub-h">{{edu_h}}</h3>
         <ol class="timeline">
-          <li><span class="when">{{award}}</span><div><b>{{ssc_title}}</b><span>{{ssc_desc}}</span></div></li>
+          <li><span class="when">2026</span><div><b>{{ssc_title}}</b><span>{{ssc_desc}}</span></div></li>
           <li><span class="when">2025</span><div><b>{{hack_title}}</b><span>{{hack_desc}}</span></div></li>
           <li><span class="when">{{education}}</span><div><b>{{academy_title}}</b><span>{{academy_desc}}</span></div></li>
         </ol>
@@ -234,20 +229,18 @@
     </div>
 
     <section class="contact wrap" id="contact" aria-labelledby="contact-heading">
-      <div class="contact-panel">
-        <div>
-          <p class="eyebrow">{{nav_contact}}</p>
-          <h2 id="contact-heading">{{contact_h}}</h2>
-          <p>{{contact_intro}}</p>
-          <p class="contact-time" id="contactTime" hidden></p>
-          <div class="contact-social"><a rel="me" href="https://www.linkedin.com/in/elbek-m">LinkedIn <span aria-hidden="true">↗</span></a><a rel="me" href="https://github.com/elbeekk">GitHub <span aria-hidden="true">↗</span></a><a rel="me" href="{{apple_profile}}">App Store · Elbek Mirzamaxmudov <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="contact-actions">
-          <a class="contact-email" href="mailto:{{email}}">{{email}} <span aria-hidden="true">↗</span></a>
-          <button class="text-link" id="copyEmail" type="button" hidden>{{copy_email}}</button>
-          <span class="copy-status" id="copyStatus" role="status"></span>
-        </div>
-      </div>
+      <h2 id="contact-heading">{{nav_contact}}</h2>
+      <p>{{contact_intro}}</p>
+      <p class="links">
+        <a class="contact-email" href="mailto:{{email}}">{{email}}</a>
+        <button class="text-link muted" id="copyEmail" type="button" hidden>{{copy_email}}</button>
+        <span class="copy-status" id="copyStatus" role="status"></span>
+      </p>
+      <p class="links">
+        <a rel="me" href="https://www.linkedin.com/in/elbek-m">LinkedIn</a>
+        <a rel="me" href="https://github.com/elbeekk">GitHub</a>
+        <a rel="me" href="{{apple_profile}}">App Store</a>
+      </p>
     </section>
   </main>
 
@@ -255,7 +248,7 @@
 
   <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
     <div class="sheet-bar">
-      <button type="button" id="sheetClose" class="btn btn-solid sheet-close">{{back}}</button>
+      <button type="button" id="sheetClose" class="text-link sheet-close">{{back}}</button>
       <span class="sheet-title"><img id="sheetIcon" alt=""><span id="sheetTitle"></span></span>
       <span id="sheetStatus" role="status" hidden></span>
     </div>
@@ -263,7 +256,7 @@
   </dialog>
   <dialog class="gallery" id="gallery" aria-labelledby="galleryTitle">
     <div class="gallery-head">
-      <div><p class="eyebrow" id="galleryApp"></p><h2 id="galleryTitle"></h2></div>
+      <div><p id="galleryApp"></p><h2 id="galleryTitle"></h2></div>
       <button type="button" class="round-control" id="galleryClose" aria-label="{{close_gallery}}" autofocus>×</button>
     </div>
     <div class="gallery-view"><img id="galleryImage" width="804" height="1748" alt="" draggable="false"></div>

@@ -7,7 +7,7 @@
   const btn = document.getElementById('themeToggle');
   function apply(t) {
     root.dataset.scheme = t;
-    if (meta) meta.content = t === 'dark' ? '#0f1512' : '#f8f7f2';
+    if (meta) meta.content = t === 'dark' ? '#111111' : '#ffffff';
     if (btn) btn.setAttribute('aria-pressed', String(t === 'dark'));
     document.dispatchEvent(new CustomEvent('schemechange', { detail: t }));
   }

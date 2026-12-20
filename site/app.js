@@ -175,16 +175,7 @@ function tick() {
   rot('mHand', m * 6 + s * 0.1);
   rot('sHand', s * 6);
   const loc = $('locTime');
-  const tk = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-  if (loc) loc.textContent = tk;
-  document.querySelectorAll('.js-tk-time').forEach((el) => { el.textContent = tk; });
-  const ct = $('contactTime');
-  if (ct) {
-    const diff = (300 + d.getTimezoneOffset()) / 60; // Tashkent is UTC+5 with no DST; positive = Tashkent is ahead
-    const dStr = (diff > 0 ? '+' : '−') + String(Math.abs(diff)).replace('.', LANG === 'en' ? '.' : ',');
-    ct.textContent = diff ? T('tz_line', { t: tk, d: dStr }) : T('tz_line_same', { t: tk });
-    ct.hidden = false;
-  }
+  if (loc) loc.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
 }
 (function drawTicks() {
   const g = $('clockTicks');
@@ -932,7 +923,7 @@ function syncPair() {                                    // phone -> page
       else a.removeAttribute('aria-current');
     });
   });
-  pairCaption.textContent = id ? `${NAMES[id]} — ${T(APP_UI[id].screens[scr].label)}` : current ? NAMES[current.id] : T('phone_label');
+  pairCaption.textContent = id ? `${NAMES[id]}: ${T(APP_UI[id].screens[scr].label)}` : current ? NAMES[current.id] : T('phone_label');
 }
 new MutationObserver(syncPair).observe(els.appStack, { childList: true });
 new MutationObserver(syncPair).observe(els.screen, { attributes: true, attributeFilter: ['class'] });
@@ -967,7 +958,7 @@ function follow() {
   if (!wide.matches) return;
   if (P.demo) { if (scrollY > 140) stopDemo(); else return; }
   if (P.hover || $('phone').querySelector(':focus-visible')) return;      // someone is using the phone
-  const y = innerHeight * 0.42;
+  const y = innerHeight * 0.3;
   const started = followTargets.filter((el) => el.getBoundingClientRect().top <= y);
   const target = started[started.length - 1];                             // the last row the line has reached; gaps between sections keep it
   const id = target ? target.dataset.app || 'experience' : null;

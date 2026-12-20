@@ -11,7 +11,7 @@
       "description": "Elbek Mirzamakhmudov on moving Magnit’s grocery and loyalty app in Uzbekistan to Flutter while keeping shoppers signed in on iOS and Android.",
       "intro": "Magnit shoppers in Uzbekistan use the same app at the supermarket till and when they order groceries for delivery. I’m the main developer of its iPhone and Android app.",
       "section": "Keeping shoppers signed in through the rebuild",
-      "body": "I rebuilt the two native apps in Dart and Flutter for version 2.0. An existing customer could install the update and open their loyalty card without signing in again. That mattered most at the till, where the cashier was already waiting for a QR code.",
+      "body": "I rebuilt the two native apps in Dart and Flutter for version 2.0. An existing customer could install the update and open their loyalty card without signing in again. That mattered most at the till, where the cashier was already waiting for a QR code. I also wrote the native Swift around it: an order-tracking Live Activity in SwiftUI for the Lock Screen and Dynamic Island, and the platform channels that carry the old app’s sign-in across. The card’s QR code changes every 20 seconds and the phone can generate it by itself, so it works at a till with no signal and an old screenshot doesn’t.",
       "flow": "The home screen puts the loyalty balance and QR code together. For a Magnit Go delivery, the shopper switches to the catalog, picks groceries and reviews quantities in the cart before checkout.",
       "captions": ["The loyalty balance and QR code on the Magnit home screen.", "The grocery catalog groups products by category and shows prices in Uzbek sums.", "The cart shows quantities and the order total before checkout."],
       "role": "Main developer"
@@ -21,7 +21,7 @@
       "description": "Эльбек Мирзамахмудов о переходе приложения Magnit в Узбекистане на Flutter. После обновления для iOS и Android покупатели сохранили вход в аккаунт.",
       "intro": "Покупатели Magnit в Узбекистане открывают одно и то же приложение у кассы и дома, когда заказывают продукты. Я отвечаю за разработку приложения для iPhone и Android.",
       "section": "Как сохранить вход в аккаунт при обновлении",
-      "body": "Для версии 2.0 я переписал два нативных приложения на Dart и Flutter. После обновления покупатель мог сразу открыть карту лояльности. Особенно это важно на кассе, когда кассир уже ждёт QR-код.",
+      "body": "Для версии 2.0 я переписал два нативных приложения на Dart и Flutter. После обновления покупатель мог сразу открыть карту лояльности. Особенно это важно на кассе, когда кассир уже ждёт QR-код. Нативный код на Swift вокруг него тоже написал я: Live Activity на SwiftUI для отслеживания заказа на экране блокировки и в Dynamic Island, а также platform channels, которые переносят вход из старого приложения. QR-код карты меняется каждые 20 секунд, и телефон умеет создавать его сам: карта работает на кассе без связи, а старый скриншот — нет.",
       "flow": "На главном экране рядом видны баланс баллов и QR-код. Чтобы заказать доставку через Magnit Go, покупатель переходит в каталог, выбирает продукты и проверяет их количество в корзине.",
       "captions": ["Баланс баллов и QR-код карты на главном экране Magnit.", "Категории продуктов и цены в узбекских сумах.", "Количество товаров и итоговая сумма перед оформлением заказа."],
       "role": "Основной мобильный разработчик"
@@ -31,7 +31,7 @@
       "description": "Elbek Mirzamaxmudov Magnit ilovasini Flutter’ga qanday oʻtkazdi? iOS va Android uchun 2.0 versiyasi chiqqanda xaridorlar hisobiga qayta kirishi shart boʻlmadi.",
       "intro": "Oʻzbekistondagi Magnit xaridorlari kassada bonus kartasini koʻrsatish va uyga mahsulot buyurtma qilish uchun bir ilovadan foydalanadi. Men uning iPhone va Android versiyalari uchun mas’ulman.",
       "section": "Yangilanishdan keyin ham hisob ochiq qoldi",
-      "body": "2.0 versiyasi uchun ikkita nativ ilovani Dart va Flutter’da qayta yozdim. Xaridor yangilanishni oʻrnatgach, hisobiga qayta kirmasdan bonus kartasini ocha oladi. Bu ayniqsa kassir QR-kodni kutib turganda muhim.",
+      "body": "2.0 versiyasi uchun ikkita nativ ilovani Dart va Flutter’da qayta yozdim. Xaridor yangilanishni oʻrnatgach, hisobiga qayta kirmasdan bonus kartasini ocha oladi. Bu ayniqsa kassir QR-kodni kutib turganda muhim. Uning atrofidagi nativ Swift kodini ham men yozdim: qulflangan ekran va Dynamic Island uchun SwiftUI’da buyurtmani kuzatish Live Activity’si hamda eski ilovadagi kirishni oʻtkazadigan platform channel’lar. Karta QR-kodi har 20 soniyada yangilanadi va telefon uni oʻzi yarata oladi: kassada internet boʻlmasa ham karta ishlaydi, eski skrinshot esa ishlamaydi.",
       "flow": "Bosh sahifada bonus ballari va QR-kod yonma-yon turadi. Magnit Go orqali buyurtma berish uchun xaridor katalogni ochadi, mahsulotlarni tanlaydi va savatda ularning sonini tekshiradi.",
       "captions": ["Magnit bosh sahifasida bonus ballari va kartaning QR-kodi.", "Katalogda mahsulotlar toifalarga ajratilgan, narxlar soʻmda koʻrsatilgan.", "Buyurtmani rasmiylashtirishdan oldin savatda mahsulotlar soni va jami summa koʻrinadi."],
       "role": "Asosiy mobil dasturchi"
