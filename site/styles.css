@@ -408,9 +408,6 @@ button.row:active, a.row:active { background: var(--sys-fill); }
 .contact-email { overflow-wrap: anywhere; }
 .copy-status { color: var(--muted); font-size: 14px; }
 .foot { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-block: 20px 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-.visit-note { max-width: 34rem; }
-.visit-note summary { cursor: pointer; }
-.visit-note p { margin: 8px 0 0; }
 
 /* Case studies */
 .study-crumb { display: flex; gap: 8px; padding-top: 16px; color: var(--muted); font-size: 14px; }
