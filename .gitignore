@@ -24,3 +24,6 @@ src/contact.local
 
 # iOS Simulator captures (Apple screenshots) used to build site/assets/ios — local only
 tools/ios_capture/work/
+
+# CVs, cover letters and application answers: private, this repo is public
+/job-search/
