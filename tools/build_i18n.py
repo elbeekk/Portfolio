@@ -62,7 +62,7 @@ def graph(lang, slug, projects, strings):
             'knowsLanguage': list(LANGS), 'knowsAbout': ['Flutter', 'Dart', 'Swift', 'SwiftUI', 'iOS development', 'Android development'],
             'award': [strings['ssc_title'], strings['hack_title']],
             'alumniOf': {'@type': 'EducationalOrganization', 'name': 'Apple Developer Academy, Naples'},
-            'worksFor': [{'@type': 'Organization', 'name': name} for name in ('Magnit', 'Sawab')],
+            'worksFor': [{'@type': 'Organization', 'name': name} for name in ('Magnit',)],
         })
         page.update({'@type': 'ProfilePage', 'name': strings['meta_title'], 'description': strings['meta_desc'],
                      'mainEntity': {'@id': PERSON},

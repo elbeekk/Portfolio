@@ -396,6 +396,12 @@ function appScreen(app) {
     </div>`;
 }
 
+// A job whose app is on this phone: opens the app.
+const jobRow = (id, role) => {
+  const app = APPS.find((a) => a.id === id);
+  return row({ icon: `<img src="${app.icon}" alt="">`, title: app.name, sub: `${role} · ${T('when_' + id)}`, action: `open:${id}`, chevron: true });
+};
+
 const SCREENS = {
   about: () => `
     ${head('about', `${esc(T('brand'))} · ${T('role')}`)}
@@ -407,7 +413,7 @@ const SCREENS = {
     <div class="group-label">${T('details')}</div>
     <div class="group">
       ${row({ title: T('based_in'), value: T('uzbekistan') })}
-      ${row({ title: T('works_at'), value: 'Magnit · Sawab' })}
+      ${row({ title: T('works_at'), value: 'Magnit' })}
       ${row({ title: T('builds_with'), value: T('builds_with_val') })}
     </div>
     <div class="group-label">${T('get_in_touch')}</div>
@@ -421,7 +427,14 @@ const SCREENS = {
     ${head('experience', SYS.experience.sub)}
     <div class="group-label">${T('now')}</div>
     <div class="group">
-      ${APPS.filter((a) => !a.award).map((a) => row({ icon: `<img src="${a.icon}" alt="">`, title: a.name, sub: a.id === 'magnit' ? `${T('exp_row_sub')} · ${T('when_magnit')}` : T('exp_row_sub'), action: `open:${a.id}`, chevron: true })).join('')}
+      ${jobRow('magnit', T('exp_row_sub'))}
+    </div>
+    <div class="group-label">${T('before')}</div>
+    <div class="group">
+      ${jobRow('sawab', T('exp_dev'))}
+      ${row({ title: 'Noor', sub: `${T('exp_dev')} · ${T('when_noor')}` })}
+      ${row({ title: 'HomeFix', sub: `${T('exp_freelance')} · ${T('when_homefix')}` })}
+      ${row({ title: 'Githubit', sub: `${T('exp_dev')} · ${T('when_githubit')}` })}
     </div>
     <p class="group-foot">${T('exp_foot')}</p>
     <div class="group-label">${T('awards')}</div>

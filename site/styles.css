@@ -496,7 +496,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 }
 
 /* Print: a one-page A4 résumé from the home page, and one page per case study. Keep this block last. */
-@page { margin: 13mm 16mm; }
+@page { margin: 10mm 15mm; }
 @media print {
   :root, :root[data-scheme="dark"] { color-scheme: light; --ink: #111; --muted: #333; --paper: white; --line: #ccc; --surface: white; }
   html, body { background: white; overflow: visible; font-size: 10pt; line-height: 1.35; }
@@ -522,7 +522,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
   .work-body > h3 { grid-column: 1; grid-row: 1; font-size: 12pt; }
   .work-body > .work-meta { grid-column: 2; grid-row: 1; margin: 0; font-size: 9pt; }
   .purpose, .case { margin: 2pt 0 0; color: inherit; line-height: 1.34; }
-  #about { display: none; } /* the skills rows say the same; keeps the résumé on one page */
+  #about, .purpose { display: none; } /* the skills rows and case lines say the same; keeps the résumé on one page */
   .skills { margin: 3pt 0 5pt; }
   .skills .sub-h { display: none; }
   .skills dl > div { display: block; padding: 0; font-size: 9.5pt; line-height: 1.3; }
@@ -530,8 +530,11 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
   .skills dt { font-weight: 600; }
   .skills dt::after { content: ': '; }
   .timeline { margin: 0; }
-  .timeline li { grid-template-columns: 90pt 1fr; gap: 6pt; padding: 3pt 0; font-size: 10pt; line-height: 1.34; }
-  .timeline b { font-size: 11pt; }
+  .timeline li { grid-template-columns: 112pt 1fr; gap: 6pt; padding: 2pt 0; font-size: 9.5pt; line-height: 1.28; }
+  .timeline b { font-size: 10.5pt; }
+  /* Russian and Uzbek run longer than English */
+  :root:not([lang="en"]) .timeline li { grid-template-columns: 122pt 1fr; padding: 1pt 0; font-size: 9pt; line-height: 1.22; }
+  :root:not([lang="en"]) :is(.case, .skills dl > div) { font-size: 9pt; line-height: 1.25; }
   /* Case studies: the cover device repeats one of the three screens, so it is dropped. */
   .study-crumb, .study-device, .study-more { display: none; }
   .study-intro { display: block; padding: 6pt 0 10pt; }
