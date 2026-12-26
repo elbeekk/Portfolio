@@ -33,8 +33,9 @@ const GA_ID = 'G-72CC3FVBPZ'; // GA4 property "elbek-mirzamakhmudov.uz", web str
     const href = a.getAttribute('href');
     const row = a.closest('.work-row');
     const crumb = document.querySelector('.study-crumb [aria-current="page"]');
-    const app = ((row ? row.querySelector('h3') : crumb)?.textContent || '').trim();
-    const where = row ? 'apps_section' : crumb ? 'case_study' : 'other';
+    const company = a.closest('.company');
+    const app = ((row ? row.querySelector('h3') : crumb || company)?.textContent || '').trim();
+    const where = row ? 'apps_section' : crumb ? 'case_study' : company ? 'experience' : 'other';
     if (/apps\.apple\.com/.test(href)) track('store_click', { app_name: app, store: 'app_store', placement: where });
     else if (/play\.google\.com/.test(href)) track('store_click', { app_name: app, store: 'google_play', placement: where });
     else if (/\.pdf$/i.test(href)) track('cv_download');
