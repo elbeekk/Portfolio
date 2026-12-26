@@ -433,7 +433,7 @@ const SCREENS = {
     <div class="group">
       ${jobRow('sawab', T('exp_dev'))}
       ${row({ icon: '<img src="/assets/icons/noor.png" alt="">', title: 'Noor', sub: `${T('exp_dev')} · ${T('when_noor')}`, href: 'https://apps.apple.com/uz/app/id6737517568', chevron: true })}
-      ${row({ title: 'HomeFix', sub: `${T('exp_freelance')} · ${T('when_homefix')}` })}
+      ${row({ icon: '<img src="/assets/icons/homefix.png" alt="">', title: 'HomeFix', sub: `${T('exp_freelance')} · ${T('when_homefix')}` })}
       ${row({ icon: '<img src="/assets/icons/githubit.png" alt="">', title: 'Githubit', sub: `${T('exp_dev')} · ${T('when_githubit')}`, href: 'https://githubit.com/', chevron: true })}
     </div>
     <p class="group-foot">${T('exp_foot')}</p>

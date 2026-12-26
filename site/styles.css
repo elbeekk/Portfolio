@@ -401,7 +401,7 @@ button.row:active, a.row:active { background: var(--sys-fill); }
 .skills dd { margin: 0; }
 .timeline b { display: block; font-weight: 600; }
 .company { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
-.company:hover { text-decoration: underline; }
+a.company:hover { text-decoration: underline; }
 .company img { flex: none; width: 24px; height: 24px; border-radius: 5.5px; box-shadow: 0 0 0 1px var(--line); }
 .timeline div > span { display: block; color: var(--muted); }
 .timeline .when { font-variant-numeric: tabular-nums; }
